@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Global Footprint - SKMEI Watch</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      /* Fix navigation links being blocked by page banner */
+      html {
+        scroll-behavior: smooth;
+      }
+
+      header {
+        position: relative;
+        z-index: 1000;
+      }
+
+      .navbar {
+        position: relative;
+        z-index: 1001;
+      }
+
+      .navbar-nav .nav-link {
+        position: relative;
+        z-index: 1002;
+      }
+
+      .dropdown-menu {
+        position: relative;
+        z-index: 1003;
+      }
+
+      .page-banner {
+        position: relative;
+        z-index: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container-fluid">
+        <div class="top-header py-2 bg-light">
+          <div class="container">
+            <div class="row align-items-center">
+              <div class="col-md-6">
+                <div class="social-links">
+                  <a href="#" class="me-3"><i class="fab fa-facebook"></i></a>
+                  <a href="#" class="me-3"><i class="fab fa-twitter"></i></a>
+                </div>
+              </div>
+              <div class="col-md-6 text-end">
+                <div class="contact-info">
+                  <a href="mailto:alex@skmei.com" class="me-3"
+                    ><i class="fas fa-envelope me-1"></i>alex@skmei.com</a
+                  >
+                  <a href="tel:+8618122324760"
+                    ><i class="fas fa-phone me-1"></i>+86 18122324760</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white">
+          <div class="container">
+            <a class="navbar-brand" href="/">
+              <h2>SKMEI</h2>
+            </a>
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarNav"
+            >
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+              <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                  <a class="nav-link" href="/">Home</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="/#aboutUsSection">About Us</a>
+                </li>
+                <li class="nav-item dropdown">
+                  <a
+                    class="nav-link dropdown-toggle"
+                    href="#"
+                    id="productsDropdown"
+                    role="button"
+                    data-bs-toggle="dropdown"
+                  >
+                    Products
+                  </a>
+                  <ul
+                    class="dropdown-menu"
+                    id="categoryDropdown"
+                    aria-labelledby="productsDropdown"
+                  >
+                    <!-- Categories will be loaded dynamically -->
+                  </ul>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="/solution">Solution</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link active" href="/global-footprint"
+                    >Global Footprint</a
+                  >
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="/contact">Contact Us</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="/verify">Verify</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner position-relative">
+      <div
+        class="position-absolute top-50 start-50 translate-middle text-center text-white"
+      >
+        <h1 class="display-4 fw-bold">Global Footprint</h1>
+        <p class="lead">SKMEI's International Presence</p>
+      </div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <div class="bg-light py-2">
+      <div class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">
+              Global Footprint
+            </li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Global Presence Section -->
+    <section class="global-presence py-5">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8 mx-auto text-center mb-5">
+            <h2 class="display-5 fw-bold mb-4">Our Global Reach</h2>
+            <p class="lead text-muted">
+              SKMEI has established a strong international presence, serving
+              customers across multiple continents with our innovative watch
+              designs and reliable timepieces.
+            </p>
+          </div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="row mb-5">
+          <div class="col-md-3 col-6 mb-4">
+            <div class="text-center">
+              <div class="display-4 fw-bold text-primary mb-2">50+</div>
+              <h5>Countries</h5>
+              <p class="text-muted">Serving customers worldwide</p>
+            </div>
+          </div>
+          <div class="col-md-3 col-6 mb-4">
+            <div class="text-center">
+              <div class="display-4 fw-bold text-primary mb-2">15+</div>
+              <h5>Years</h5>
+              <p class="text-muted">Of manufacturing excellence</p>
+            </div>
+          </div>
+          <div class="col-md-3 col-6 mb-4">
+            <div class="text-center">
+              <div class="display-4 fw-bold text-primary mb-2">1M+</div>
+              <h5>Watches</h5>
+              <p class="text-muted">Sold worldwide</p>
+            </div>
+          </div>
+          <div class="col-md-3 col-6 mb-4">
+            <div class="text-center">
+              <div class="display-4 fw-bold text-primary mb-2">100+</div>
+              <h5>Models</h5>
+              <p class="text-muted">Innovative designs</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Regional Presence -->
+        <div class="row">
+          <div class="col-lg-6 mb-5">
+            <h3 class="mb-4">
+              <i class="fas fa-globe-asia me-2 text-primary"></i>Asia Pacific
+            </h3>
+            <div class="card">
+              <div class="card-body">
+                <h5 class="card-title">Strong Market Presence</h5>
+                <p class="card-text">
+                  SKMEI has established a strong foothold in the Asia Pacific
+                  region, with significant market share in countries like China,
+                  India, Japan, South Korea, and Southeast Asian nations.
+                </p>
+                <ul class="list-unstyled">
+                  <li>
+                    <i class="fas fa-check text-success me-2"></i>Manufacturing
+                    facilities in China
+                  </li>
+                  <li>
+                    <i class="fas fa-check text-success me-2"></i>Distribution
+                    centers across Asia
+                  </li>
+                  <li>
+                    <i class="fas fa-check text-success me-2"></i>Local
+                    partnerships and retail networks
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6 mb-5">
+            <h3 class="mb-4">
+              <i class="fas fa-globe-europe me-2 text-primary"></i>Europe
+            </h3>
+            <div class="card">
+              <div class="card-body">
+                <h5 class="card-title">Growing European Market</h5>
+                <p class="card-text">
+                  Our European expansion has been successful, with growing
+                  demand in Western and Eastern European markets, particularly
+                  in Germany, France, UK, and Poland.
+                </p>
+                <ul class="list-unstyled">
+                  <li>
+                    <i class="fas fa-check text-success me-2"></i>European Union
+                    compliance
+                  </li>
+                  <li>
+                    <i class="fas fa-check text-success me-2"></i>Strategic
+                    partnerships with retailers
+                  </li>
+                  <li>
+                    <i class="fas fa-check text-success me-2"></i>Localized
+                    marketing campaigns
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6 mb-5">
+            <h3 class="mb-4">
+              <i class="fas fa-globe-americas me-2 text-primary"></i>Americas
+            </h3>
+            <div class="card">
+              <div class="card-body">
+                <h5 class="card-title">North & South America</h5>
+                <p class="card-text">
+                  SKMEI watches are gaining popularity in the Americas, with
+                  strong presence in the United States, Canada, Brazil, and
+                  Mexico through various distribution channels.
+                </p>
+                <ul class="list-unstyled">
+                  <li>
+                    <i class="fas fa-check text-success me-2"></i>E-commerce
+                    partnerships
+                  </li>
+                  <li>
+                    <i class="fas fa-check text-success me-2"></i>Retail store
+                    networks
+                  </li>
+                  <li>
+                    <i class="fas fa-check text-success me-2"></i>Customer
+                    service centers
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6 mb-5">
+            <h3 class="mb-4">
+              <i class="fas fa-globe-africa me-2 text-primary"></i>Middle East &
+              Africa
+            </h3>
+            <div class="card">
+              <div class="card-body">
+                <h5 class="card-title">Emerging Markets</h5>
+                <p class="card-text">
+                  We're expanding into Middle Eastern and African markets, with
+                  focus on countries like UAE, Saudi Arabia, South Africa, and
+                  Nigeria, offering culturally relevant designs.
+                </p>
+                <ul class="list-unstyled">
+                  <li>
+                    <i class="fas fa-check text-success me-2"></i>Cultural
+                    adaptation of designs
+                  </li>
+                  <li>
+                    <i class="fas fa-check text-success me-2"></i>Local market
+                    research
+                  </li>
+                  <li>
+                    <i class="fas fa-check text-success me-2"></i>Strategic
+                    market entry
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Manufacturing & Distribution -->
+    <section class="manufacturing-distribution py-5 bg-light">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8 mx-auto text-center mb-5">
+            <h2 class="display-5 fw-bold mb-4">Manufacturing & Distribution</h2>
+            <p class="lead text-muted">
+              Our global manufacturing and distribution network ensures quality
+              and timely delivery to customers worldwide.
+            </p>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-4 mb-4">
+            <div class="card h-100">
+              <div class="card-body text-center">
+                <i class="fas fa-industry fa-3x text-primary mb-3"></i>
+                <h4 class="card-title">Manufacturing Hub</h4>
+                <p class="card-text">
+                  Our state-of-the-art manufacturing facility in Guangdong,
+                  China, produces high-quality watches with advanced technology
+                  and strict quality control.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 mb-4">
+            <div class="card h-100">
+              <div class="card-body text-center">
+                <i class="fas fa-shipping-fast fa-3x text-primary mb-3"></i>
+                <h4 class="card-title">Global Logistics</h4>
+                <p class="card-text">
+                  Strategic partnerships with global logistics providers ensure
+                  efficient shipping and delivery to customers across all
+                  continents.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 mb-4">
+            <div class="card h-100">
+              <div class="card-body text-center">
+                <i class="fas fa-store fa-3x text-primary mb-3"></i>
+                <h4 class="card-title">Retail Network</h4>
+                <p class="card-text">
+                  Extensive retail network including authorized dealers,
+                  department stores, and online platforms worldwide.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quality & Certifications -->
+    <section class="quality-certifications py-5">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8 mx-auto text-center mb-5">
+            <h2 class="display-5 fw-bold mb-4">Quality & Certifications</h2>
+            <p class="lead text-muted">
+              SKMEI maintains the highest standards of quality and holds various
+              international certifications to ensure customer satisfaction
+              worldwide.
+            </p>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 col-lg-3 mb-4">
+            <div class="text-center">
+              <i class="fas fa-certificate fa-2x text-primary mb-3"></i>
+              <h5>ISO 9001</h5>
+              <p class="text-muted">Quality Management System</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4">
+            <div class="text-center">
+              <i class="fas fa-shield-alt fa-2x text-primary mb-3"></i>
+              <h5>CE Marking</h5>
+              <p class="text-muted">European Conformity</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4">
+            <div class="text-center">
+              <i class="fas fa-leaf fa-2x text-primary mb-3"></i>
+              <h5>RoHS Compliant</h5>
+              <p class="text-muted">Restriction of Hazardous Substances</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4">
+            <div class="text-center">
+              <i class="fas fa-recycle fa-2x text-primary mb-3"></i>
+              <h5>WEEE Compliant</h5>
+              <p class="text-muted">Waste Electrical Equipment</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4 mb-4">
+            <h4>About SKMEI</h4>
+            <p>
+              SKMEI is a leading watch manufacturer with over 15 years of
+              experience, providing high-quality watches to customers worldwide.
+            </p>
+            <div class="social-links mt-3">
+              <a href="#" class="text-white me-3"
+                ><i class="fab fa-facebook fa-lg"></i
+              ></a>
+              <a href="#" class="text-white me-3"
+                ><i class="fab fa-twitter fa-lg"></i
+              ></a>
+              <a href="#" class="text-white me-3"
+                ><i class="fab fa-instagram fa-lg"></i
+              ></a>
+              <a href="#" class="text-white me-3"
+                ><i class="fab fa-linkedin fa-lg"></i
+              ></a>
+            </div>
+          </div>
+          <div class="col-md-4 mb-4">
+            <h4>Quick Links</h4>
+            <ul class="list-unstyled">
+              <li><a href="/" class="text-white">Home</a></li>
+              <li><a href="/about" class="text-white">About Us</a></li>
+              <li><a href="/products" class="text-white">Products</a></li>
+              <li><a href="/solution" class="text-white">Solution</a></li>
+              <li>
+                <a href="/global-footprint" class="text-white"
+                  >Global Footprint</a
+                >
+              </li>
+              <li><a href="/contact" class="text-white">Contact Us</a></li>
+              <li><a href="/verify" class="text-white">Verify</a></li>
+            </ul>
+          </div>
+          <div class="col-md-4">
+            <h4>Contact Information</h4>
+            <address>
+              <p>
+                <i class="fas fa-map-marker-alt me-2"></i> Block C6 Wanyang
+                Zhongchuang Industrial Park, 41 Dawang Road, Zhaoqing High-tech
+                Zone, Sihui City, Guangdong Province China
+              </p>
+              <p><i class="fas fa-phone me-2"></i> +86 0758 3988 367</p>
+              <p><i class="fas fa-fax me-2"></i> +86 0758 398 1383</p>
+              <p><i class="fas fa-envelope me-2"></i> alex@skmei.com</p>
+            </address>
+          </div>
+        </div>
+        <hr />
+        <div class="row">
+          <div class="col-md-6">
+            <p>&copy; 2025 SKMEI Watch Clone. All Rights Reserved.</p>
+          </div>
+          <div class="col-md-6 text-end">
+            <p>Designed by Manus</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Custom JS -->
+    <script src="/js/main.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/currency-converter.js"></script>
+
+    <script>
+      // Load categories for navigation dropdown
+      $(document).ready(function () {
+        loadCategories();
+      });
+
+      function loadCategories() {
+        $.ajax({
+          url: "/api/categories",
+          method: "GET",
+          success: function (response) {
+            if (response.success) {
+              const dropdown = $("#categoryDropdown");
+              dropdown.empty();
+
+              // Use hardcoded category mapping to match product-listing.html exactly
+              const categoryMapping = {
+                "Digital Watch": 1,
+                "Quartz Watch": 2,
+                "Lady Watch": 3,
+                "Mechanical Watch": 4,
+                "Smart Watch": 5,
+                "Kids Watch": 6,
+                "LED Watch": 7,
+                "Azan Watch": 8,
+              };
+
+              response.data.forEach((category) => {
+                const categoryId =
+                  categoryMapping[category.name] || category.id;
+                const item = `
+                  <li><a class="dropdown-item" href="/products" data-category="${categoryId}">${category.name}</a></li>
+                `;
+                dropdown.append(item);
+              });
+            }
+          },
+          error: function (xhr, status, error) {
+            console.error("Error loading categories:", error);
+          },
+        });
+      }
+
+      // Handle Product dropdown category clicks
+      $(document).on("click", "#categoryDropdown .dropdown-item", function (e) {
+        e.preventDefault();
+        const categoryId = $(this).data("category");
+        const url = `/products/categories/${categoryId}`;
+        console.log("Navigating to products with category filter:", url);
+        window.location.href = url;
+      });
+    </script>
+  </body>
+</html>

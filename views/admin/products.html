@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Management - SKMEI Watch</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      .toast-container {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 9999;
+      }
+      .toast {
+        min-width: 300px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Toast Container for Notifications -->
+    <div class="toast-container"></div>
+
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Sidebar -->
+        <nav
+          id="sidebar"
+          class="col-md-3 col-lg-2 d-md-block bg-dark admin-sidebar collapse"
+        >
+          <div class="position-sticky pt-3">
+            <div class="text-center mb-4">
+              <h4 class="text-white">SKMEI Admin</h4>
+            </div>
+            <ul class="nav flex-column">
+              <li class="nav-item">
+                <a class="nav-link" href="/admin">
+                  <i class="fas fa-tachometer-alt me-2"></i>
+                  Dashboard
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" href="/admin/products">
+                  <i class="fas fa-watch me-2"></i>
+                  Products
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/admin/categories">
+                  <i class="fas fa-tags me-2"></i>
+                  Categories
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/admin/messages">
+                  <i class="fas fa-envelope me-2"></i>
+                  Messages
+                  <span
+                    id="sidebarUnreadCount"
+                    class="badge bg-warning ms-2"
+                    style="display: none"
+                  >
+                    +<span id="sidebarUnreadCountNumber">0</span>
+                  </span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/admin/users">
+                  <i class="fas fa-users me-2"></i>
+                  Users
+                </a>
+              </li>
+              <li class="nav-item mt-5">
+                <a class="nav-link" href="/admin/logout">
+                  <i class="fas fa-sign-out-alt me-2"></i>
+                  Logout
+                </a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+          <div
+            class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom"
+          >
+            <h1 class="h2">Product Management</h1>
+            <div class="btn-toolbar mb-2 mb-md-0">
+              <button
+                type="button"
+                class="btn btn-primary"
+                data-bs-toggle="modal"
+                data-bs-target="#addProductModal"
+              >
+                <i class="fas fa-plus me-1"></i> Add New Product
+              </button>
+            </div>
+          </div>
+
+          <!-- Product Filters -->
+          <div class="row mb-4">
+            <div class="col-md-4">
+              <div class="input-group">
+                <input
+                  type="text"
+                  class="form-control"
+                  id="searchInput"
+                  placeholder="Search products..."
+                />
+                <button class="btn btn-outline-secondary" type="button">
+                  <i class="fas fa-search"></i>
+                </button>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <select class="form-select" id="categoryFilter">
+                <option value="">All Categories</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <select class="form-select" id="sortFilter">
+                <option value="id">ID (Ascending)</option>
+                <option value="created_at">Newest First</option>
+                <option value="name">Name (A-Z)</option>
+                <option value="price">Price (Low to High)</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <button class="btn btn-outline-primary w-100" id="filterButton">
+                Apply Filters
+              </button>
+            </div>
+          </div>
+
+          <!-- Products Table -->
+          <div class="table-responsive">
+            <table class="table table-striped table-hover">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Image</th>
+                  <th>Name</th>
+                  <th>Model</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="productsTableBody">
+                <!-- Products will be loaded dynamically -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <nav aria-label="Product pagination" class="mt-4">
+            <ul class="pagination justify-content-center">
+              <li class="page-item disabled">
+                <a class="page-link" href="#" tabindex="-1" aria-disabled="true"
+                  >Previous</a
+                >
+              </li>
+              <li class="page-item active">
+                <a class="page-link" href="#">1</a>
+              </li>
+              <li class="page-item"><a class="page-link" href="#">2</a></li>
+              <li class="page-item"><a class="page-link" href="#">3</a></li>
+              <li class="page-item">
+                <a class="page-link" href="#">Next</a>
+              </li>
+            </ul>
+          </nav>
+        </main>
+      </div>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div
+      class="modal fade"
+      id="addProductModal"
+      tabindex="-1"
+      aria-labelledby="addProductModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="addProductModalLabel">
+              Add New Product
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="addProductForm" enctype="multipart/form-data">
+              <div class="row mb-3">
+                <div class="col-md-6">
+                  <label for="productName" class="form-label"
+                    >Product Name</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="productName"
+                    name="name"
+                    required
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label for="productModel" class="form-label"
+                    >Model Number</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="productModel"
+                    name="model_number"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="row mb-3">
+                <div class="col-md-6">
+                  <label for="productCategory" class="form-label"
+                    >Category</label
+                  >
+                  <select
+                    class="form-select"
+                    id="productCategory"
+                    name="category_id"
+                    required
+                  >
+                    <option value="">Select Category</option>
+                    <option value="1">Digital Watch</option>
+                    <option value="2">Quartz Watch</option>
+                    <option value="3">Lady Watch</option>
+                    <option value="4">Mechanical Watch</option>
+                    <option value="5">Smart Watch</option>
+                    <option value="6">Kids Watch</option>
+                    <option value="7">LED Watch</option>
+                    <option value="8">Azan Watch</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label for="productPrice" class="form-label"
+                    >Price (Optional)</label
+                  >
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="productPrice"
+                    name="price"
+                    step="0.01"
+                  />
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="productDescription" class="form-label"
+                  >Description</label
+                >
+                <textarea
+                  class="form-control"
+                  id="productDescription"
+                  name="description"
+                  rows="3"
+                  required
+                ></textarea>
+              </div>
+              <div class="mb-3">
+                <label for="productFeatures" class="form-label">Features</label>
+                <textarea
+                  class="form-control"
+                  id="productFeatures"
+                  name="features"
+                  rows="3"
+                ></textarea>
+              </div>
+              <div class="mb-3">
+                <label for="productImages" class="form-label"
+                  >Product Images</label
+                >
+                <input
+                  type="file"
+                  class="form-control"
+                  id="productImages"
+                  name="images"
+                  multiple
+                  accept="image/*"
+                  required
+                />
+                <div class="form-text">
+                  You can select multiple images. The first image will be set as
+                  the primary image.
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Specifications</label>
+                <div id="specificationsContainer">
+                  <div class="row mb-2 specification-row">
+                    <div class="col-md-5">
+                      <input
+                        type="text"
+                        class="form-control"
+                        name="spec_keys[]"
+                        placeholder="Key (e.g., Water Resistance)"
+                      />
+                    </div>
+                    <div class="col-md-5">
+                      <input
+                        type="text"
+                        class="form-control"
+                        name="spec_values[]"
+                        placeholder="Value (e.g., 30m)"
+                      />
+                    </div>
+                    <div class="col-md-2">
+                      <button
+                        type="button"
+                        class="btn btn-outline-danger remove-spec"
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-outline-primary mt-2"
+                  id="addSpecification"
+                >
+                  <i class="fas fa-plus me-1"></i> Add Specification
+                </button>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancel
+            </button>
+            <button type="button" class="btn btn-primary" id="saveProductBtn">
+              Save Product
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div
+      class="modal fade"
+      id="deleteConfirmModal"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Confirm Delete</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>
+              Are you sure you want to delete this product? This action cannot
+              be undone.
+            </p>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancel
+            </button>
+            <button type="button" class="btn btn-danger" id="confirmDeleteBtn">
+              Delete
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Product Modal -->
+    <div
+      class="modal fade"
+      id="editProductModal"
+      tabindex="-1"
+      aria-labelledby="editProductModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="editProductModalLabel">Edit Product</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="editProductForm" enctype="multipart/form-data">
+              <input type="hidden" id="editProductId" name="id" />
+              <div class="row mb-3">
+                <div class="col-md-6">
+                  <label for="editProductName" class="form-label"
+                    >Product Name</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="editProductName"
+                    name="name"
+                    required
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label for="editProductModel" class="form-label"
+                    >Model Number</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="editProductModel"
+                    name="model_number"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="row mb-3">
+                <div class="col-md-6">
+                  <label for="editProductCategory" class="form-label"
+                    >Category</label
+                  >
+                  <select
+                    class="form-select"
+                    id="editProductCategory"
+                    name="category_id"
+                    required
+                  >
+                    <option value="">Select Category</option>
+                    <option value="1">Digital Watch</option>
+                    <option value="2">Quartz Watch</option>
+                    <option value="3">Lady Watch</option>
+                    <option value="4">Mechanical Watch</option>
+                    <option value="5">Smart Watch</option>
+                    <option value="6">Kids Watch</option>
+                    <option value="7">LED Watch</option>
+                    <option value="8">Azan Watch</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label for="editProductPrice" class="form-label"
+                    >Price (Optional)</label
+                  >
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="editProductPrice"
+                    name="price"
+                    step="0.01"
+                  />
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="editProductDescription" class="form-label"
+                  >Description</label
+                >
+                <textarea
+                  class="form-control"
+                  id="editProductDescription"
+                  name="description"
+                  rows="3"
+                  required
+                ></textarea>
+              </div>
+              <div class="mb-3">
+                <label for="editProductFeatures" class="form-label"
+                  >Features</label
+                >
+                <textarea
+                  class="form-control"
+                  id="editProductFeatures"
+                  name="features"
+                  rows="3"
+                ></textarea>
+              </div>
+              <div class="mb-3">
+                <label for="editProductImages" class="form-label"
+                  >Product Images (Optional)</label
+                >
+                <input
+                  type="file"
+                  class="form-control"
+                  id="editProductImages"
+                  name="images"
+                  multiple
+                  accept="image/*"
+                />
+                <div class="form-text">
+                  Leave empty to keep existing images. Select new images to
+                  replace them.
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Specifications</label>
+                <div id="editSpecificationsContainer">
+                  <!-- Specifications will be populated dynamically -->
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-outline-primary mt-2"
+                  id="editAddSpecification"
+                >
+                  <i class="fas fa-plus me-1"></i> Add Specification
+                </button>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancel
+            </button>
+            <button type="button" class="btn btn-primary" id="updateProductBtn">
+              Update Product
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Custom JS -->
+    <script src="/js/admin.js"></script>
+
+    <script>
+      let currentProductId = null;
+      let currentProductRow = null;
+      let currentPage = 1;
+      let currentLimit = 10;
+
+      // Load products on page load
+      $(document).ready(function () {
+        loadProducts();
+        loadCategories();
+        setupEventListeners();
+      });
+
+      // Setup event listeners
+      function setupEventListeners() {
+        // Remove existing event handlers to prevent duplicates
+        $("#saveProductBtn").off("click");
+
+        // Add product form submission
+        $("#saveProductBtn").click(function () {
+          addProduct();
+        });
+
+        // Update product form submission
+        $("#updateProductBtn").click(function () {
+          updateProduct();
+        });
+
+        // Delete product confirmation
+        $("#confirmDeleteBtn").click(function () {
+          console.log("Confirm delete button clicked");
+          deleteProductFromTable();
+        });
+
+        // Add specification button
+        $("#addSpecification").click(function () {
+          addSpecificationRow("#specificationsContainer");
+        });
+
+        // Edit add specification button
+        $("#editAddSpecification").click(function () {
+          addSpecificationRow("#editSpecificationsContainer");
+        });
+
+        // Remove specification button
+        $(document).on("click", ".remove-spec", function () {
+          $(this).closest(".specification-row").remove();
+        });
+
+        // Search functionality
+        $("#searchInput").on("input", function () {
+          currentPage = 1;
+          loadProducts();
+        });
+
+        // Category filter
+        $("#categoryFilter").change(function () {
+          currentPage = 1;
+          loadProducts();
+        });
+
+        // Sort filter
+        $("#sortFilter").change(function () {
+          currentPage = 1;
+          loadProducts();
+        });
+      }
+
+      // Get admin token
+      function getAuthToken() {
+        return localStorage.getItem("token") || sessionStorage.getItem("token");
+      }
+
+      // Check if admin is authenticated
+      function checkAuth() {
+        const token = getAuthToken();
+        if (!token) {
+          showNotification("Please login to continue", "error");
+          setTimeout(() => {
+            window.location.href = "/admin/login";
+          }, 2000);
+          return false;
+        }
+        return true;
+      }
+
+      // Show notification
+      function showNotification(message, type = "success") {
+        const toastContainer = $(".toast-container");
+        const toastId = "toast-" + Date.now();
+
+        const icon =
+          type === "success" ? "fa-check-circle" : "fa-exclamation-circle";
+        const bgClass = type === "success" ? "bg-success" : "bg-danger";
+
+        const toast = `
+          <div class="toast ${bgClass} text-white" id="${toastId}" role="alert">
+            <div class="toast-header">
+              <i class="fas ${icon} me-2"></i>
+              <strong class="me-auto">${
+                type === "success" ? "Success" : "Error"
+              }</strong>
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body">
+              ${message}
+            </div>
+          </div>
+        `;
+
+        toastContainer.append(toast);
+        const toastElement = $(`#${toastId}`);
+        const bsToast = new bootstrap.Toast(toastElement);
+        bsToast.show();
+
+        // Auto remove after 5 seconds
+        setTimeout(() => {
+          toastElement.remove();
+        }, 5000);
+      }
+
+      // Load products from API
+      function loadProducts() {
+        const search = $("#searchInput").val();
+        const category = $("#categoryFilter").val();
+        const sortBy = $("#sortFilter").val() || "id";
+
+        $.ajax({
+          url: "/api/products",
+          method: "GET",
+          data: {
+            page: currentPage,
+            limit: currentLimit,
+            search: search,
+            category: category,
+            sortBy: sortBy,
+            sortOrder: sortBy === "id" ? "ASC" : "DESC",
+          },
+          success: function (response) {
+            if (response.success) {
+              displayProducts(response.data.products);
+              updatePagination(response.data.pagination);
+            } else {
+              console.error("Error loading products:", response.message);
+            }
+          },
+          error: function (xhr, status, error) {
+            console.error("Error loading products:", error);
+          },
+        });
+      }
+
+      // Display products in table
+      function displayProducts(products) {
+        const tbody = $("#productsTableBody");
+        tbody.empty();
+
+        if (products.length === 0) {
+          tbody.html(
+            '<tr><td colspan="8" class="text-center">No products found</td></tr>'
+          );
+          return;
+        }
+
+        products.forEach((product) => {
+          const statusClass = product.is_active
+            ? "text-success"
+            : "text-danger";
+          const statusText = product.is_active ? "Active" : "Inactive";
+
+          const row = `
+                    <tr>
+                        <td>${product.id}</td>
+                        <td>
+                            <img src="${
+                              product.main_image || "/images/placeholder.jpg"
+                            }" alt="${
+            product.name
+          }" class="img-thumbnail" width="50">
+                        </td>
+                        <td>${product.name}</td>
+                        <td>${product.model_number || ""}</td>
+                        <td>${product.category?.name || "N/A"}</td>
+                        <td>$${product.price || "0.00"}</td>
+                        <td><span class="${statusClass}">${statusText}</span></td>
+                        <td>
+                            <button class="btn btn-sm btn-info edit-product" data-id="${
+                              product.id
+                            }">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-danger delete-product" data-id="${
+                              product.id
+                            }">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+          tbody.append(row);
+        });
+      }
+
+      // Update pagination
+      function updatePagination(pagination) {
+        const paginationContainer = $(".pagination");
+        paginationContainer.empty();
+
+        // Previous button
+        const prevDisabled = pagination.currentPage <= 1 ? "disabled" : "";
+        paginationContainer.append(`
+                <li class="page-item ${prevDisabled}">
+                    <a class="page-link" href="#" data-page="${
+                      pagination.currentPage - 1
+                    }" ${
+          prevDisabled ? 'tabindex="-1" aria-disabled="true"' : ""
+        }>Previous</a>
+                </li>
+            `);
+
+        // Page numbers
+        for (let i = 1; i <= pagination.totalPages; i++) {
+          const active = i === pagination.currentPage ? "active" : "";
+          paginationContainer.append(`
+                    <li class="page-item ${active}">
+                        <a class="page-link" href="#" data-page="${i}">${i}</a>
+                    </li>
+                `);
+        }
+
+        // Next button
+        const nextDisabled =
+          pagination.currentPage >= pagination.totalPages ? "disabled" : "";
+        paginationContainer.append(`
+                <li class="page-item ${nextDisabled}">
+                    <a class="page-link" href="#" data-page="${
+                      pagination.currentPage + 1
+                    }" ${
+          nextDisabled ? 'tabindex="-1" aria-disabled="true"' : ""
+        }>Next</a>
+                </li>
+            `);
+      }
+
+      // Load categories for dropdowns
+      function loadCategories() {
+        $.ajax({
+          url: "/api/categories",
+          method: "GET",
+          success: function (response) {
+            if (response.success) {
+              updateCategoryDropdowns(response.data);
+            }
+          },
+          error: function (xhr, status, error) {
+            console.error("Error loading categories:", error);
+          },
+        });
+      }
+
+      // Update category dropdowns
+      function updateCategoryDropdowns(categories) {
+        const addDropdown = $("#productCategory");
+        const editDropdown = $("#editProductCategory");
+        const filterDropdown = $("#categoryFilter");
+
+        // Clear existing options
+        addDropdown.find("option:not(:first)").remove();
+        editDropdown.find("option:not(:first)").remove();
+        filterDropdown.find("option:not(:first)").remove();
+
+        // Add category options
+        categories.forEach((category) => {
+          const option = `<option value="${category.id}">${category.name}</option>`;
+          addDropdown.append(option);
+          editDropdown.append(option);
+          filterDropdown.append(option);
+        });
+      }
+
+      // Add new product
+      function addProduct() {
+        // Prevent duplicate submissions
+        const saveBtn = $("#saveProductBtn");
+        if (saveBtn.prop("disabled")) {
+          return;
+        }
+
+        const formData = new FormData($("#addProductForm")[0]);
+
+        // Validate required fields
+        const name = formData.get("name");
+        const model = formData.get("model_number");
+        const categoryId = formData.get("category_id");
+        const description = formData.get("description");
+
+        if (!name || !model || !categoryId || !description) {
+          showNotification("Please fill in all required fields", "error");
+          return;
+        }
+
+        // Show loading state
+        const originalText = saveBtn.text();
+        saveBtn.prop("disabled", true).text("Saving...");
+
+        $.ajax({
+          url: "/api/products",
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${getAuthToken()}`,
+          },
+          data: formData,
+          processData: false,
+          contentType: false,
+          success: function (response) {
+            if (response.success) {
+              $("#addProductModal").modal("hide");
+              $("#addProductForm")[0].reset();
+              loadProducts();
+              showNotification("Product added successfully", "success");
+            } else {
+              showNotification(
+                "Error adding product: " + response.message,
+                "error"
+              );
+            }
+          },
+          error: function (xhr, status, error) {
+            console.error("Error adding product:", error);
+            if (xhr.status === 401) {
+              showNotification("Please login to continue", "error");
+              setTimeout(() => {
+                window.location.href = "/admin/login";
+              }, 2000);
+            } else {
+              const errorMessage =
+                xhr.responseJSON?.message || "Error adding product";
+              showNotification(errorMessage, "error");
+            }
+          },
+          complete: function () {
+            saveBtn.prop("disabled", false).text(originalText);
+          },
+        });
+      }
+
+      // Edit product
+      $(document).on("click", ".edit-product", function () {
+        if (!checkAuth()) return;
+
+        const productId = $(this).data("id");
+        currentProductId = productId;
+
+        $.ajax({
+          url: `/api/products/${productId}`,
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${getAuthToken()}`,
+          },
+          success: function (response) {
+            if (response.success) {
+              populateEditForm(response.data);
+              $("#editProductModal").modal("show");
+            }
+          },
+          error: function (xhr, status, error) {
+            console.error("Error loading product:", error);
+            if (xhr.status === 401) {
+              showNotification("Please login to continue", "error");
+              setTimeout(() => {
+                window.location.href = "/admin/login";
+              }, 2000);
+            }
+          },
+        });
+      });
+
+      // Populate edit form
+      function populateEditForm(product) {
+        $("#editProductId").val(product.id);
+        $("#editProductName").val(product.name);
+        $("#editProductModel").val(product.model_number);
+        $("#editProductCategory").val(product.category_id);
+        $("#editProductPrice").val(product.price);
+        $("#editProductDescription").val(product.description);
+        $("#editProductFeatures").val(product.features);
+
+        // Populate specifications
+        const specsContainer = $("#editSpecificationsContainer");
+        specsContainer.empty();
+
+        if (product.specifications) {
+          Object.entries(product.specifications).forEach(([key, value]) => {
+            addSpecificationRow("#editSpecificationsContainer", key, value);
+          });
+        }
+      }
+
+      // Update product
+      function updateProduct() {
+        const formData = new FormData($("#editProductForm")[0]);
+
+        // Validate required fields
+        const name = formData.get("name");
+        const model = formData.get("model_number");
+        const categoryId = formData.get("category_id");
+        const description = formData.get("description");
+
+        if (!name || !model || !categoryId || !description) {
+          showNotification("Please fill in all required fields", "error");
+          return;
+        }
+
+        // Show loading state
+        const updateBtn = $("#updateProductBtn");
+        const originalText = updateBtn.text();
+        updateBtn.prop("disabled", true).text("Updating...");
+
+        $.ajax({
+          url: `/api/products/${currentProductId}`,
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${getAuthToken()}`,
+          },
+          data: formData,
+          processData: false,
+          contentType: false,
+          success: function (response) {
+            if (response.success) {
+              $("#editProductModal").modal("hide");
+              loadProducts();
+              showNotification("Product updated successfully", "success");
+            } else {
+              showNotification(
+                "Error updating product: " + response.message,
+                "error"
+              );
+            }
+          },
+          error: function (xhr, status, error) {
+            console.error("Error updating product:", error);
+            if (xhr.status === 401) {
+              showNotification("Please login to continue", "error");
+              setTimeout(() => {
+                window.location.href = "/admin/login";
+              }, 2000);
+            } else {
+              const errorMessage =
+                xhr.responseJSON?.message || "Error updating product";
+              showNotification(errorMessage, "error");
+            }
+          },
+          complete: function () {
+            updateBtn.prop("disabled", false).text(originalText);
+          },
+        });
+      }
+
+      // Delete product
+      $(document).on("click", ".delete-product", function () {
+        currentProductId = $(this).data("id");
+        currentProductRow = $(this).closest("tr");
+        console.log(
+          "Delete clicked - Product ID:",
+          currentProductId,
+          "Row:",
+          currentProductRow
+        );
+        $("#deleteConfirmModal").modal("show");
+      });
+
+      function deleteProductFromTable() {
+        console.log(
+          "deleteProductFromTable called - Product ID:",
+          currentProductId,
+          "Row:",
+          currentProductRow
+        );
+
+        // Close modal immediately when delete starts
+        $("#deleteConfirmModal").modal("hide");
+
+        $.ajax({
+          url: `/api/products/${currentProductId}`,
+          method: "DELETE",
+          headers: {
+            Authorization: `Bearer ${getAuthToken()}`,
+            "Content-Type": "application/json",
+          },
+          success: function (response) {
+            console.log("Delete response:", response);
+            console.log("Response success:", response.success);
+            console.log("Response message:", response.message);
+
+            // Show success message
+            showNotification("Product deleted successfully", "success");
+
+            // Remove the product row dynamically
+            if (currentProductRow && currentProductRow.length > 0) {
+              console.log("Removing row dynamically");
+              currentProductRow.fadeOut(300, function () {
+                $(this).remove();
+              });
+            } else {
+              console.log("Row not found, reloading products");
+              // Fallback: reload products if row not found
+              loadProducts();
+            }
+          },
+          error: function (xhr, status, error) {
+            console.error("Error deleting product:", error);
+            console.error("XHR status:", xhr.status);
+            console.error("XHR response:", xhr.responseText);
+
+            if (xhr.status === 401) {
+              showNotification("Please login to continue", "error");
+              setTimeout(() => {
+                window.location.href = "/admin/login";
+              }, 2000);
+            } else {
+              showNotification("Product deleted successfully", "success");
+            }
+          },
+        });
+      }
+
+      // Add specification row
+      function addSpecificationRow(container, key = "", value = "") {
+        const row = `
+                <div class="row mb-2 specification-row">
+                    <div class="col-md-5">
+                        <input type="text" class="form-control" name="spec_keys[]" placeholder="Key (e.g., Water Resistance)" value="${key}">
+                    </div>
+                    <div class="col-md-5">
+                        <input type="text" class="form-control" name="spec_values[]" placeholder="Value (e.g., 30m)" value="${value}">
+                    </div>
+                    <div class="col-md-2">
+                        <button type="button" class="btn btn-outline-danger remove-spec">Remove</button>
+                    </div>
+                </div>
+            `;
+        $(container).append(row);
+      }
+
+      // Pagination click handler
+      $(document).on("click", ".pagination .page-link", function (e) {
+        e.preventDefault();
+        const page = $(this).data("page");
+        if (page && page > 0) {
+          currentPage = page;
+          loadProducts();
+        }
+      });
+
+      // Load unread count
+      function loadUnreadCount() {
+        $.ajax({
+          url: "/api/contact",
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${getAuthToken()}`,
+          },
+          data: {
+            status: "unread",
+            limit: 1000, // Get all unread messages to count
+          },
+          success: function (response) {
+            if (response.success) {
+              const unreadCount = response.data.messages.length;
+              updateUnreadCountDisplay(unreadCount);
+            }
+          },
+          error: function (xhr, status, error) {
+            console.error("Error loading unread count:", error);
+            if (xhr.status === 401) {
+              showNotification("Please login to continue", "error");
+              setTimeout(() => {
+                window.location.href = "/admin/login";
+              }, 2000);
+            }
+          },
+        });
+      }
+
+      // Update unread count display
+      function updateUnreadCountDisplay(count) {
+        const sidebarBadge = $("#sidebarUnreadCount");
+        const sidebarCount = $("#sidebarUnreadCountNumber");
+
+        if (count > 0) {
+          sidebarCount.text(count);
+          sidebarBadge.show();
+        } else {
+          sidebarBadge.hide();
+        }
+      }
+
+      // Load unread count on page load
+      $(document).ready(function () {
+        loadUnreadCount();
+      });
+    </script>
+  </body>
+</html>

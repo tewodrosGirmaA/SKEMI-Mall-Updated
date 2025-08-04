@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Registration - SKMEI Watch</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      .register-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 2rem 0;
+      }
+      .register-card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        max-width: 500px;
+        width: 100%;
+      }
+      .register-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 2rem;
+        text-align: center;
+      }
+      .register-body {
+        padding: 2rem;
+      }
+      .form-control:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+      }
+      .btn-register {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        padding: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .btn-register:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+      .password-strength {
+        height: 5px;
+        border-radius: 3px;
+        margin-top: 5px;
+        transition: all 0.3s ease;
+      }
+      .strength-weak {
+        background-color: #dc3545;
+      }
+      .strength-medium {
+        background-color: #ffc107;
+      }
+      .strength-strong {
+        background-color: #28a745;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="register-container">
+      <div class="register-card">
+        <div class="register-header">
+          <h2 class="mb-0">
+            <i class="fas fa-user-plus me-2"></i>
+            Join SKMEI
+          </h2>
+          <p class="mb-0 mt-2 opacity-75">Create your account today</p>
+        </div>
+        <div class="register-body">
+          <form id="userRegisterForm">
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="firstName" class="form-label">
+                  <i class="fas fa-user me-1"></i>
+                  First Name
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="firstName"
+                  name="firstName"
+                  required
+                />
+              </div>
+              <div class="col-md-6">
+                <label for="lastName" class="form-label">
+                  <i class="fas fa-user me-1"></i>
+                  Last Name
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="lastName"
+                  name="lastName"
+                  required
+                />
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">
+                <i class="fas fa-envelope me-1"></i>
+                Email Address
+              </label>
+              <input
+                type="email"
+                class="form-control"
+                id="email"
+                name="email"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label for="phone" class="form-label">
+                <i class="fas fa-phone me-1"></i>
+                Phone Number (Optional)
+              </label>
+              <input type="tel" class="form-control" id="phone" name="phone" />
+            </div>
+            <div class="mb-3">
+              <label for="password" class="form-label">
+                <i class="fas fa-lock me-1"></i>
+                Password
+              </label>
+              <input
+                type="password"
+                class="form-control"
+                id="password"
+                name="password"
+                required
+              />
+              <div class="password-strength" id="passwordStrength"></div>
+              <div class="form-text">
+                Password must be at least 8 characters long
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="confirmPassword" class="form-label">
+                <i class="fas fa-lock me-1"></i>
+                Confirm Password
+              </label>
+              <input
+                type="password"
+                class="form-control"
+                id="confirmPassword"
+                name="confirmPassword"
+                required
+              />
+            </div>
+            <div class="mb-3 form-check">
+              <input
+                type="checkbox"
+                class="form-check-input"
+                id="agreeTerms"
+                name="agreeTerms"
+                required
+              />
+              <label class="form-check-label" for="agreeTerms">
+                I agree to the
+                <a href="#" class="text-decoration-none">Terms of Service</a>
+                and
+                <a href="#" class="text-decoration-none">Privacy Policy</a>
+              </label>
+            </div>
+            <div class="mb-3 form-check">
+              <input
+                type="checkbox"
+                class="form-check-input"
+                id="newsletter"
+                name="newsletter"
+              />
+              <label class="form-check-label" for="newsletter">
+                Subscribe to our newsletter for updates and offers
+              </label>
+            </div>
+            <button
+              type="submit"
+              class="btn btn-register btn-primary w-100 mb-3"
+            >
+              <i class="fas fa-user-plus me-1"></i>
+              Create Account
+            </button>
+          </form>
+
+          <div class="text-center mt-4">
+            <p class="mb-0">
+              Already have an account?
+              <a href="/login" class="text-decoration-none fw-bold"
+                >Sign in here</a
+              >
+            </p>
+          </div>
+
+          <div class="text-center mt-3">
+            <a href="/" class="text-decoration-none">
+              <i class="fas fa-arrow-left me-1"></i>
+              Back to Home
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Auth Script -->
+    <script src="/js/auth.js"></script>
+    <script>
+      // Password strength checker
+      document
+        .getElementById("password")
+        .addEventListener("input", function () {
+          const password = this.value;
+          const strengthBar = document.getElementById("passwordStrength");
+
+          let strength = 0;
+          if (password.length >= 8) strength++;
+          if (password.match(/[a-z]/)) strength++;
+          if (password.match(/[A-Z]/)) strength++;
+          if (password.match(/[0-9]/)) strength++;
+          if (password.match(/[^a-zA-Z0-9]/)) strength++;
+
+          strengthBar.className = "password-strength";
+          if (strength < 3) {
+            strengthBar.classList.add("strength-weak");
+          } else if (strength < 5) {
+            strengthBar.classList.add("strength-medium");
+          } else {
+            strengthBar.classList.add("strength-strong");
+          }
+        });
+
+      // Form submission
+      document
+        .getElementById("userRegisterForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const formData = new FormData(this);
+          const password = formData.get("password");
+          const confirmPassword = formData.get("confirmPassword");
+
+          // Validate passwords match
+          if (password !== confirmPassword) {
+            alert("Passwords do not match!");
+            return;
+          }
+
+          const registerData = {
+            firstName: formData.get("firstName"),
+            lastName: formData.get("lastName"),
+            email: formData.get("email"),
+            phone: formData.get("phone"),
+            password: password,
+            agreeTerms: formData.get("agreeTerms") === "on",
+            newsletter: formData.get("newsletter") === "on",
+          };
+
+          // Show loading state
+          const submitBtn = this.querySelector('button[type="submit"]');
+          const originalText = submitBtn.innerHTML;
+          submitBtn.disabled = true;
+          submitBtn.innerHTML =
+            '<i class="fas fa-spinner fa-spin me-1"></i> Creating Account...';
+
+          fetch("/api/auth/user-register", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(registerData),
+          })
+            .then((response) => response.json())
+            .then((data) => {
+              if (data.success) {
+                // Auto-login after successful registration
+                const loginData = {
+                  email: registerData.email,
+                  password: registerData.password,
+                  rememberMe: true,
+                };
+
+                fetch("/api/auth/user-login", {
+                  method: "POST",
+                  headers: {
+                    "Content-Type": "application/json",
+                  },
+                  body: JSON.stringify(loginData),
+                })
+                  .then((response) => response.json())
+                  .then((loginResult) => {
+                    if (loginResult.success) {
+                      // Store token and user info
+                      localStorage.setItem("userToken", loginResult.token);
+                      localStorage.setItem("userEmail", loginResult.user.email);
+                      localStorage.setItem(
+                        "user",
+                        JSON.stringify(loginResult.user)
+                      );
+
+                      // Trigger global login success event
+                      $(document).trigger("loginSuccess", {
+                        token: loginResult.token,
+                        email: loginResult.user.email,
+                      });
+
+                      // Redirect to verify page to test login state
+                      window.location.href = "/verify";
+                    } else {
+                      alert("Account created successfully! Please log in.");
+                      window.location.href = "/login";
+                    }
+                  })
+                  .catch((error) => {
+                    console.error("Auto-login error:", error);
+                    alert("Account created successfully! Please log in.");
+                    window.location.href = "/login";
+                  });
+              } else {
+                alert(data.message || "Registration failed. Please try again.");
+              }
+            })
+            .catch((error) => {
+              console.error("Error:", error);
+              alert("Registration failed. Please try again.");
+            })
+            .finally(() => {
+              // Reset button state
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = originalText;
+            });
+        });
+    </script>
+  </body>
+</html>

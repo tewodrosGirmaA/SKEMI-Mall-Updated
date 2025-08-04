@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us - SKMEI Watch</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* Navbar positioning and z-index fixes */
+      header {
+        position: relative;
+        z-index: 1030;
+      }
+
+      .navbar {
+        position: relative;
+        z-index: 1030;
+        background-color: white !important;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .navbar-nav .nav-link {
+        position: relative;
+        z-index: 1031;
+      }
+
+      .dropdown-menu {
+        z-index: 1032;
+      }
+
+      /* Ensure banner and other sections don't overlap navbar */
+      .page-banner {
+        position: relative;
+        z-index: 1;
+        margin-top: 0;
+      }
+
+      /* Fix form text visibility */
+      .form-label {
+        color: #212529 !important;
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+      }
+
+      .form-control {
+        color: #212529 !important;
+        background-color: #fff !important;
+        border: 1px solid #ced4da !important;
+      }
+
+      .form-control::placeholder {
+        color: #6c757d !important;
+      }
+
+      .btn {
+        color: #fff !important;
+        font-weight: 500;
+      }
+
+      .btn-primary {
+        background-color: #007bff !important;
+        border-color: #007bff !important;
+      }
+
+      .btn-primary:hover {
+        background-color: #0056b3 !important;
+        border-color: #0056b3 !important;
+      }
+
+      /* Ensure all text in contact form is visible */
+      .contact-section h2,
+      .contact-section h5,
+      .contact-section p,
+      .contact-section label,
+      .contact-section input,
+      .contact-section textarea,
+      .contact-section button {
+        color: #212529 !important;
+      }
+
+      .card-title {
+        color: #212529 !important;
+      }
+
+      .card-text {
+        color: #6c757d !important;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container-fluid">
+        <div class="top-header py-2 bg-light">
+          <div class="container">
+            <div class="row align-items-center">
+              <div class="col-md-6">
+                <div class="social-links">
+                  <a href="#" class="me-3"><i class="fab fa-facebook"></i></a>
+                  <a href="#" class="me-3"><i class="fab fa-twitter"></i></a>
+                </div>
+              </div>
+              <div class="col-md-6 text-end">
+                <div class="contact-info">
+                  <a href="mailto:alex@skmei.com" class="me-3"
+                    ><i class="fas fa-envelope me-1"></i>alex@skmei.com</a
+                  >
+                  <a href="tel:+8618122324760"
+                    ><i class="fas fa-phone me-1"></i>+86 18122324760</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white">
+          <div class="container">
+            <a class="navbar-brand" href="/">
+              <h2>SKMEI</h2>
+            </a>
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarNav"
+            >
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+              <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                  <a class="nav-link" href="/">Home</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="/#aboutUsSection">About Us</a>
+                </li>
+                <li class="nav-item dropdown">
+                  <a
+                    class="nav-link dropdown-toggle"
+                    href="#"
+                    id="productsDropdown"
+                    role="button"
+                    data-bs-toggle="dropdown"
+                  >
+                    Products
+                  </a>
+                  <ul
+                    class="dropdown-menu"
+                    id="categoryDropdown"
+                    aria-labelledby="productsDropdown"
+                  >
+                    <!-- Categories will be loaded dynamically -->
+                  </ul>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="/solution">Solution</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="/global-footprint"
+                    >Global Footprint</a
+                  >
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link active" href="/contact">Contact Us</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="/verify">Verify</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Page Banner -->
+    <section class="page-banner position-relative">
+      <div
+        class="position-absolute top-50 start-50 translate-middle text-center text-white"
+      >
+        <h1 class="display-4 fw-bold">Contact Us</h1>
+        <p class="lead">Get in touch with our team</p>
+      </div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <div class="bg-light py-2">
+      <div class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">
+              Contact Us
+            </li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section class="contact-section py-5">
+      <div class="container">
+        <div class="row">
+          <!-- Contact Form -->
+          <div class="col-lg-8 mb-5">
+            <h2 class="mb-4">Send Us a Message</h2>
+            <div id="contactFormStatus"></div>
+            <form id="contactForm">
+              <div class="row mb-3">
+                <div class="col-md-6">
+                  <label for="name" class="form-label">Full Name *</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="name"
+                    name="name"
+                    required
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label for="email" class="form-label">Email Address *</label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="email"
+                    name="email"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="row mb-3">
+                <div class="col-md-6">
+                  <label for="phone" class="form-label">Phone Number</label>
+                  <input
+                    type="tel"
+                    class="form-control"
+                    id="phone"
+                    name="phone"
+                  />
+                </div>
+                <div class="col-md-6">
+                  <label for="subject" class="form-label">Subject *</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="subject"
+                    name="subject"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="message" class="form-label">Message *</label>
+                <textarea
+                  class="form-control"
+                  id="message"
+                  name="message"
+                  rows="5"
+                  required
+                ></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-paper-plane me-2"></i> Send Message
+              </button>
+            </form>
+          </div>
+
+          <!-- Contact Information -->
+          <div class="col-lg-4">
+            <h2 class="mb-4">Contact Information</h2>
+            <div class="card mb-4">
+              <div class="card-body">
+                <h5 class="card-title">
+                  <i class="fas fa-map-marker-alt me-2 text-primary"></i>
+                  Address
+                </h5>
+                <p class="card-text">
+                  Block C6 Wanyang Zhongchuang Industrial Park, 41 Dawang Road,
+                  Zhaoqing High-tech Zone, Sihui City, Guangdong Province China
+                </p>
+              </div>
+            </div>
+            <div class="card mb-4">
+              <div class="card-body">
+                <h5 class="card-title">
+                  <i class="fas fa-phone me-2 text-primary"></i> Phone
+                </h5>
+                <p class="card-text">+86 0758 3988 367</p>
+                <h5 class="card-title">
+                  <i class="fas fa-fax me-2 text-primary"></i> Fax
+                </h5>
+                <p class="card-text">+86 0758 398 1383</p>
+              </div>
+            </div>
+            <div class="card mb-4">
+              <div class="card-body">
+                <h5 class="card-title">
+                  <i class="fas fa-envelope me-2 text-primary"></i> Email
+                </h5>
+                <p class="card-text">alex@skmei.com</p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-body">
+                <h5 class="card-title">
+                  <i class="fas fa-clock me-2 text-primary"></i> Business Hours
+                </h5>
+                <p class="card-text">Monday - Friday: 9:00 AM - 6:00 PM</p>
+                <p class="card-text">Saturday: 9:00 AM - 1:00 PM</p>
+                <p class="card-text">Sunday: Closed</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+      <div class="container-fluid p-0">
+        <div class="row g-0">
+          <div class="col-12">
+            <div class="map-container" style="height: 400px">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3681.1965157825237!2d112.4645!3d22.6881!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjLCsDQxJzE3LjIiTiAxMTLCsDI3JzUyLjIiRQ!5e0!3m2!1sen!2sus!4v1623456789012!5m2!1sen!2sus"
+                width="100%"
+                height="400"
+                style="border: 0"
+                allowfullscreen=""
+                loading="lazy"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4 mb-4">
+            <h4>About SKMEI</h4>
+            <p>
+              SKMEI is a leading watch manufacturer with over 15 years of
+              experience, providing high-quality watches to customers worldwide.
+            </p>
+            <div class="social-links mt-3">
+              <a href="#" class="text-white me-3"
+                ><i class="fab fa-facebook fa-lg"></i
+              ></a>
+              <a href="#" class="text-white me-3"
+                ><i class="fab fa-twitter fa-lg"></i
+              ></a>
+              <a href="#" class="text-white me-3"
+                ><i class="fab fa-instagram fa-lg"></i
+              ></a>
+              <a href="#" class="text-white me-3"
+                ><i class="fab fa-linkedin fa-lg"></i
+              ></a>
+            </div>
+          </div>
+          <div class="col-md-4 mb-4">
+            <h4>Quick Links</h4>
+            <ul class="list-unstyled">
+              <li><a href="/" class="text-white">Home</a></li>
+              <li><a href="/about" class="text-white">About Us</a></li>
+              <li><a href="/products" class="text-white">Products</a></li>
+              <li><a href="/solution" class="text-white">Solution</a></li>
+              <li>
+                <a href="/global-footprint" class="text-white"
+                  >Global Footprint</a
+                >
+              </li>
+              <li><a href="/contact" class="text-white">Contact Us</a></li>
+              <li><a href="/verify" class="text-white">Verify</a></li>
+            </ul>
+          </div>
+          <div class="col-md-4">
+            <h4>Contact Information</h4>
+            <address>
+              <p>
+                <i class="fas fa-map-marker-alt me-2"></i> Block C6 Wanyang
+                Zhongchuang Industrial Park, 41 Dawang Road, Zhaoqing High-tech
+                Zone, Sihui City, Guangdong Province China
+              </p>
+              <p><i class="fas fa-phone me-2"></i> +86 0758 3988 367</p>
+              <p><i class="fas fa-fax me-2"></i> +86 0758 398 1383</p>
+              <p><i class="fas fa-envelope me-2"></i> alex@skmei.com</p>
+            </address>
+          </div>
+        </div>
+        <hr />
+        <div class="row">
+          <div class="col-md-6">
+            <p>&copy; 2025 SKMEI Watch Clone. All Rights Reserved.</p>
+          </div>
+          <div class="col-md-6 text-end">
+            <p>Designed by Manus</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Custom JS -->
+    <script src="/js/main.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/currency-converter.js"></script>
+
+    <script>
+      // Load categories for navigation dropdown
+      $(document).ready(function () {
+        loadCategories();
+      });
+
+      function loadCategories() {
+        $.ajax({
+          url: "/api/categories",
+          method: "GET",
+          success: function (response) {
+            if (response.success) {
+              const dropdown = $("#categoryDropdown");
+              dropdown.empty();
+
+              // Use hardcoded category mapping to match product-listing.html exactly
+              const categoryMapping = {
+                "Digital Watch": 1,
+                "Quartz Watch": 2,
+                "Lady Watch": 3,
+                "Mechanical Watch": 4,
+                "Smart Watch": 5,
+                "Kids Watch": 6,
+                "LED Watch": 7,
+                "Azan Watch": 8,
+              };
+
+              response.data.forEach((category) => {
+                const categoryId =
+                  categoryMapping[category.name] || category.id;
+                const item = `
+                  <li><a class="dropdown-item" href="/products" data-category="${categoryId}">${category.name}</a></li>
+                `;
+                dropdown.append(item);
+              });
+            }
+          },
+          error: function (xhr, status, error) {
+            console.error("Error loading categories:", error);
+          },
+        });
+      }
+
+      // Handle Product dropdown category clicks
+      $(document).on("click", "#categoryDropdown .dropdown-item", function (e) {
+        e.preventDefault();
+        const categoryId = $(this).data("category");
+        const url = `/products/categories/${categoryId}`;
+        console.log("Navigating to products with category filter:", url);
+        window.location.href = url;
+      });
+
+      // Contact form handling - EXACT same as index.html
+      $("#contactForm").submit(function (e) {
+        e.preventDefault();
+
+        // Clear any existing notifications
+        $("#contactFormStatus").empty();
+
+        const formData = {
+          name: $(this).find('input[name="name"]').val(),
+          phone: $(this).find('input[name="phone"]').val(),
+          email: $(this).find('input[name="email"]').val(),
+          message: $(this).find('textarea[name="message"]').val(),
+          subject: $(this).find('input[name="subject"]').val(),
+        };
+
+        console.log("Submitting contact form with data:", formData);
+
+        $.ajax({
+          url: "/api/contact",
+          method: "POST",
+          data: formData,
+          success: function (response) {
+            console.log("Contact form response:", response);
+            if (response.success) {
+              $("#contactFormStatus").html(`
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                  Thank you for your message! We will get back to you soon.
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+              `);
+              $("#contactForm")[0].reset();
+            } else {
+              $("#contactFormStatus").html(`
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                  Error sending message: ${response.message}
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+              `);
+            }
+          },
+          error: function (xhr, status, error) {
+            console.error("Error sending message:", error);
+            console.error("XHR status:", xhr.status);
+            console.error("XHR response:", xhr.responseText);
+            $("#contactFormStatus").html(`
+              <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                Error sending message. Please try again.
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+              </div>
+            `);
+          },
+        });
+      });
+    </script>
+  </body>
+</html>

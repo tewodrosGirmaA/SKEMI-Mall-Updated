@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SKMEI Watch - Clone</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* Product card styling for consistent layout */
+      .product-card {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .product-card .card-img-top {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        object-position: center;
+      }
+
+      .product-card .card-body {
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+        padding: 1.25rem;
+      }
+
+      .product-card .card-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        line-height: 1.3;
+        min-height: 2.6rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .product-card .card-text {
+        margin-bottom: 0.5rem;
+      }
+
+      .product-card .card-text.text-muted {
+        font-size: 0.9rem;
+        color: #6c757d;
+        margin-bottom: 0.75rem;
+      }
+
+      .product-card .card-text.fw-bold {
+        font-size: 1.2rem;
+        color: #dc3545;
+        margin-bottom: 1rem;
+      }
+
+      .product-card .btn {
+        margin-top: auto;
+        align-self: center;
+        min-width: 120px;
+      }
+
+      /* Ensure consistent card heights */
+      .col-md-3.mb-4 {
+        display: flex;
+      }
+
+      .col-md-3.mb-4 .card {
+        width: 100%;
+      }
+
+      /* Banner Slider styling */
+      .banner-slider {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        margin-bottom: 0;
+      }
+
+      .banner-slider .carousel {
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .banner-slider .carousel-item {
+        height: 400px;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        position: relative;
+      }
+
+      .banner-slider .carousel-item::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.3);
+        z-index: 1;
+      }
+
+      .banner-slider .carousel-caption {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        z-index: 2;
+        color: white;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+      }
+
+      .banner-slider .carousel-caption h3 {
+        font-size: 2.5rem;
+        font-weight: bold;
+        margin-bottom: 1rem;
+      }
+
+      .banner-slider .carousel-caption p {
+        font-size: 1.2rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .banner-slider .carousel-control-prev,
+      .banner-slider .carousel-control-next {
+        width: 5%;
+        opacity: 0.8;
+      }
+
+      .banner-slider .carousel-indicators {
+        bottom: 20px;
+      }
+
+      .banner-slider .carousel-indicators button {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        margin: 0 5px;
+      }
+
+      /* Notification styling */
+      .notification {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 9999;
+        padding: 15px 20px;
+        border-radius: 5px;
+        color: white;
+        font-weight: 500;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+        max-width: 350px;
+      }
+
+      .notification.show {
+        transform: translateX(0);
+      }
+
+      .notification.success {
+        background-color: #28a745;
+        border-left: 4px solid #1e7e34;
+      }
+
+      .notification.error {
+        background-color: #dc3545;
+        border-left: 4px solid #c82333;
+      }
+
+      .notification .close-btn {
+        float: right;
+        margin-left: 10px;
+        cursor: pointer;
+        font-weight: bold;
+        opacity: 0.8;
+      }
+
+      .notification .close-btn:hover {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Notification Container -->
+    <div id="notificationContainer"></div>
+
+    <!-- Header -->
+    <header>
+      <div class="container-fluid">
+        <div class="top-header py-2 bg-light">
+          <div class="container">
+            <div class="row align-items-center">
+              <div class="col-md-6">
+                <div class="social-links">
+                  <a href="#" class="me-3"><i class="fab fa-facebook"></i></a>
+                  <a href="#" class="me-3"><i class="fab fa-twitter"></i></a>
+                </div>
+              </div>
+              <div class="col-md-6 text-end">
+                <div class="contact-info">
+                  <a href="mailto:alex@skmei.com" class="me-3"
+                    ><i class="fas fa-envelope me-1"></i>alex@skmei.com</a
+                  >
+                  <a href="tel:+8618122324760"
+                    ><i class="fas fa-phone me-1"></i>+86 18122324760</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white">
+          <div class="container">
+            <a class="navbar-brand" href="/">
+              <h2>SKMEI</h2>
+            </a>
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarNav"
+            >
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+              <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                  <a class="nav-link active" href="/">Home</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#aboutUsSection">About Us</a>
+                </li>
+                <li class="nav-item dropdown">
+                  <a
+                    class="nav-link dropdown-toggle"
+                    href="#"
+                    id="productsDropdown"
+                    role="button"
+                    data-bs-toggle="dropdown"
+                  >
+                    Products
+                  </a>
+                  <ul
+                    class="dropdown-menu"
+                    id="categoryDropdown"
+                    aria-labelledby="productsDropdown"
+                  >
+                    <!-- Categories will be loaded dynamically -->
+                  </ul>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="/products">List</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="/global-footprint"
+                    >Global Footprint</a
+                  >
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="/contact">Contact Us</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="/verify">Verify</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="app">
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="carousel-caption">
+                <h1>SKMEI Watches</h1>
+                <p>Quality watches for every occasion</p>
+                <a href="/products" class="btn btn-primary">Explore Products</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Banner Slider Section -->
+      <section class="banner-slider py-5">
+        <div class="container">
+          <div
+            id="bannerCarousel"
+            class="carousel slide"
+            data-bs-ride="carousel"
+          >
+            <div class="carousel-indicators" id="bannerIndicators">
+              <!-- Indicators will be added dynamically -->
+            </div>
+            <div class="carousel-inner" id="bannerCarouselInner">
+              <!-- Banner slides will be loaded dynamically -->
+            </div>
+            <button
+              class="carousel-control-prev"
+              type="button"
+              data-bs-target="#bannerCarousel"
+              data-bs-slide="prev"
+            >
+              <span
+                class="carousel-control-prev-icon"
+                aria-hidden="true"
+              ></span>
+              <span class="visually-hidden">Previous</span>
+            </button>
+            <button
+              class="carousel-control-next"
+              type="button"
+              data-bs-target="#bannerCarousel"
+              data-bs-slide="next"
+            >
+              <span
+                class="carousel-control-next-icon"
+                aria-hidden="true"
+              ></span>
+              <span class="visually-hidden">Next</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Product Categories Section -->
+      <section class="product-categories py-5">
+        <div class="container">
+          <h2 class="text-center mb-5">HOT PRODUCTS</h2>
+          <div class="row" id="hotProductsContainer">
+            <!-- Hot products will be loaded dynamically -->
+          </div>
+          <div class="text-center mt-4">
+            <a href="/products" class="btn btn-primary">More Products</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="aboutUsSection" class="about-section py-5 bg-light">
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-lg-6">
+              <h2>About SKMEI</h2>
+              <p>
+                Skmei Watch headquarter located in Zhaoqing GuangDong, factory
+                covers an area over 16000 square meters, has more than 300
+                employees. "SKMEI" brand already registered in about 200
+                countries, manufacturing more than 1 Million pieces watches
+                every month, distributing by our wholesales over 160 countries,
+                providing OEM/ODM service.
+              </p>
+              <div id="aboutFullContent" style="display: none">
+                <p>
+                  "SKMEI" brand stock 6000 SKU for our distributors/wholesalers
+                  to choose, full with all kinds of series, such as sport style,
+                  classic gent&lady style, Azan watch, kids watch, smart watch,
+                  Atmospheric pressure watch, solar watch, compass watch,
+                  Bluetooth watch...
+                </p>
+                <p>
+                  Our commitment to quality and innovation has made SKMEI a
+                  trusted name in the watch industry. We continuously invest in
+                  research and development to bring cutting-edge technology and
+                  timeless design to our customers worldwide.
+                </p>
+                <p>
+                  With our extensive distribution network and dedicated customer
+                  service, SKMEI ensures that every customer receives the
+                  highest quality products and exceptional support.
+                </p>
+              </div>
+              <button id="aboutToggleBtn" class="btn btn-outline-primary">
+                Read More
+              </button>
+            </div>
+            <div class="col-lg-6">
+              <!-- About SKMEI content -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Statistics Section -->
+      <section class="stats-section py-5">
+        <div class="container">
+          <div class="row text-center">
+            <div class="col-md-4 mb-4">
+              <h2 class="display-4">4960+</h2>
+              <p>
+                Headquarters Located in Guangzhou, Covers an area of over 16,000
+                square meters
+              </p>
+            </div>
+            <div class="col-md-4 mb-4">
+              <h2 class="display-4">49+</h2>
+              <p>
+                SKMEI has been registered in more than 160 countries around the
+                world
+              </p>
+            </div>
+            <div class="col-md-4 mb-4">
+              <h2 class="display-4">623</h2>
+              <p>
+                Guangzhou SKMEI Watch Co., Ltd Established in 2010 in Mainland
+                China
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section class="contact-section py-5 bg-dark text-white">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-6">
+              <h2>Contact Us</h2>
+              <p>We'd love to hear from you. Please fill out the form below.</p>
+              <form id="contactForm">
+                <div class="mb-3">
+                  <input
+                    type="text"
+                    class="form-control"
+                    placeholder="Full Name"
+                    required
+                  />
+                </div>
+                <div class="mb-3">
+                  <input
+                    type="tel"
+                    class="form-control"
+                    placeholder="Your Phone"
+                  />
+                </div>
+                <div class="mb-3">
+                  <input
+                    type="email"
+                    class="form-control"
+                    placeholder="Your Email Address"
+                    required
+                  />
+                </div>
+                <div class="mb-3">
+                  <textarea
+                    class="form-control"
+                    rows="4"
+                    placeholder="Inquiry"
+                    required
+                  ></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit</button>
+              </form>
+            </div>
+            <div class="col-lg-6">
+              <h2>Our Location</h2>
+              <p>
+                <strong>Add:</strong> Block C6 Wanyang Zhongchuang Industrial
+                Park, 41 Dawang Road, Zhaoqing High-tech Zone, Sihui City,
+                Guangdong Province China
+              </p>
+              <p><strong>Tel:</strong> +86 0758 3988 367</p>
+              <p><strong>Fax:</strong> +86 0758 398 1383</p>
+              <p><strong>Email:</strong> alex@skmei.com</p>
+              <div class="social-links mt-4">
+                <a href="#" class="text-white me-3"
+                  ><i class="fab fa-facebook fa-2x"></i
+                ></a>
+                <a href="#" class="text-white me-3"
+                  ><i class="fab fa-twitter fa-2x"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6">
+            <p>&copy; 2025 SKMEI Watch Clone. All Rights Reserved.</p>
+          </div>
+          <div class="col-md-6 text-end">
+            <p>Designed by Manus</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Custom JS -->
+    <script src="/js/main.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/currency-converter.js"></script>
+
+    <script>
+      // Load data on page load
+      $(document).ready(function () {
+        loadCategories();
+        loadBannerImages();
+        loadHotProducts();
+
+        // About section toggle functionality
+        $("#aboutToggleBtn").click(function () {
+          const fullContent = $("#aboutFullContent");
+          const button = $(this);
+
+          if (fullContent.is(":visible")) {
+            // Hide content
+            fullContent.slideUp(300);
+            button.text("Read More");
+          } else {
+            // Show content
+            fullContent.slideDown(300);
+            button.text("Show Less");
+          }
+        });
+      });
+
+      // Load categories for navigation
+      function loadCategories() {
+        $.ajax({
+          url: "/api/categories",
+          method: "GET",
+          success: function (response) {
+            if (response.success) {
+              const dropdown = $("#categoryDropdown");
+              dropdown.empty();
+
+              // Use hardcoded category mapping to match product-listing.html exactly
+              const categoryMapping = {
+                "Digital Watch": 1,
+                "Quartz Watch": 2,
+                "Lady Watch": 3,
+                "Mechanical Watch": 4,
+                "Smart Watch": 5,
+                "Kids Watch": 6,
+                "LED Watch": 7,
+                "Azan Watch": 8,
+              };
+
+              response.data.forEach((category) => {
+                const categoryId =
+                  categoryMapping[category.name] || category.id;
+                const item = `
+                                <li><a class="dropdown-item" href="/products" data-category="${categoryId}">${category.name}</a></li>
+                            `;
+                dropdown.append(item);
+              });
+            }
+          },
+          error: function (xhr, status, error) {
+            console.error("Error loading categories:", error);
+          },
+        });
+      }
+
+      // Load banner images
+      function loadBannerImages() {
+        $.ajax({
+          url: "/api/products",
+          method: "GET",
+          data: {
+            page: 1,
+            limit: 6,
+            sortBy: "created_at",
+            sortOrder: "DESC",
+          },
+          success: function (response) {
+            if (response.success) {
+              displayBannerImages(response.data.products);
+            } else {
+              console.error("Error loading banner images:", response.message);
+            }
+          },
+          error: function (xhr, status, error) {
+            console.error("Error loading banner images:", error);
+          },
+        });
+      }
+
+      // Display banner images
+      function displayBannerImages(products) {
+        const carouselInner = $("#bannerCarouselInner");
+        const indicators = $("#bannerIndicators");
+
+        carouselInner.empty();
+        indicators.empty();
+
+        if (products.length === 0) {
+          carouselInner.html(`
+            <div class="carousel-item active">
+              <div style="height: 400px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center;">
+                <div class="text-center text-white">
+                  <h3>Welcome to SKMEI</h3>
+                  <p>Discover our amazing collection of watches</p>
+                </div>
+              </div>
+            </div>
+          `);
+          return;
+        }
+
+        products.forEach((product, index) => {
+          // Get primary image from images array
+          const primaryImage =
+            product.images && product.images.length > 0
+              ? product.images.find((img) => img.is_primary) ||
+                product.images[0]
+              : null;
+          const imageUrl = primaryImage ? primaryImage.image_url : null;
+
+          if (imageUrl) {
+            const isActive = index === 0 ? "active" : "";
+
+            // Add carousel item
+            const carouselItem = `
+               <div class="carousel-item ${isActive}" style="background-image: url('${imageUrl}');">
+                 <div class="carousel-caption">
+                   <h3>${product.name}</h3>
+                   <p>${product.model_number || "Premium Quality Watch"}</p>
+                 </div>
+               </div>
+             `;
+            carouselInner.append(carouselItem);
+
+            // Add indicator
+            const indicator = `
+              <button type="button" data-bs-target="#bannerCarousel" data-bs-slide-to="${index}" ${
+              index === 0 ? 'class="active" aria-current="true"' : ""
+            } aria-label="Slide ${index + 1}"></button>
+            `;
+            indicators.append(indicator);
+          }
+        });
+
+        // Initialize carousel if Bootstrap is available
+        if (typeof bootstrap !== "undefined") {
+          const carousel = new bootstrap.Carousel(
+            document.getElementById("bannerCarousel"),
+            {
+              interval: 5000,
+              wrap: true,
+            }
+          );
+        }
+      }
+
+      // Load hot products
+      function loadHotProducts() {
+        $.ajax({
+          url: "/api/products",
+          method: "GET",
+          data: {
+            page: 1,
+            limit: 4,
+            sortBy: "created_at",
+            sortOrder: "DESC",
+          },
+          success: function (response) {
+            if (response.success) {
+              displayHotProducts(response.data.products);
+            } else {
+              console.error("Error loading hot products:", response.message);
+            }
+          },
+          error: function (xhr, status, error) {
+            console.error("Error loading hot products:", error);
+          },
+        });
+      }
+
+      // Display hot products
+      function displayHotProducts(products) {
+        const container = $("#hotProductsContainer");
+        container.empty();
+
+        if (products.length === 0) {
+          container.html(
+            '<div class="col-12 text-center"><p>No products available</p></div>'
+          );
+          return;
+        }
+
+        products.forEach((product) => {
+          // Get primary image from images array
+          const primaryImage =
+            product.images && product.images.length > 0
+              ? product.images.find((img) => img.is_primary) ||
+                product.images[0]
+              : null;
+          const imageUrl = primaryImage ? primaryImage.image_url : null;
+
+          const productCard = `
+                    <div class="col-md-3 mb-4">
+                        <div class="card h-100 product-card">
+                            <img src="${imageUrl}" class="card-img-top" alt="${
+            product.name
+          }">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">${product.name}</h5>
+                                <p class="card-text text-muted">${
+                                  product.model_number || ""
+                                }</p>
+                                <p class="card-text fw-bold" data-price="${
+                                  product.price || "0.00"
+                                }" data-currency="usd">$${
+            product.price || "0.00"
+          }</p>
+                                <a href="/products/categories/${
+                                  product.category_id || 1
+                                }/${
+            product.id
+          }" class="btn btn-outline-primary read-more-btn" data-product-id="${
+            product.id
+          }" data-category-id="${product.category_id || 1}">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+          container.append(productCard);
+        });
+
+        // Convert prices after displaying products
+        if (window.globalCurrencyConverter) {
+          window.globalCurrencyConverter.convertAllPrices();
+        }
+      }
+
+      // Handle Read More button clicks
+      $(document).on("click", ".read-more-btn", function (e) {
+        e.preventDefault();
+        const productId = $(this).data("product-id");
+        const categoryId = $(this).data("category-id");
+        const url = `/products/categories/${categoryId}/${productId}`;
+        console.log("Navigating to product detail:", url);
+        window.location.href = url;
+      });
+
+      // Handle Product dropdown category clicks
+      $(document).on("click", "#categoryDropdown .dropdown-item", function (e) {
+        e.preventDefault();
+        const categoryId = $(this).data("category");
+        const url = `/products/categories/${categoryId}`;
+        console.log("Navigating to products with category filter:", url);
+        window.location.href = url;
+      });
+
+      // Show notification function
+      function showNotification(message, type = "success") {
+        const notification = $(`
+          <div class="notification ${type}">
+            <span class="close-btn">&times;</span>
+            ${message}
+          </div>
+        `);
+
+        $("#notificationContainer").append(notification);
+
+        // Show notification
+        setTimeout(() => {
+          notification.addClass("show");
+        }, 100);
+
+        // Auto hide after 5 seconds
+        setTimeout(() => {
+          hideNotification(notification);
+        }, 5000);
+
+        // Close button functionality
+        notification.find(".close-btn").on("click", function () {
+          hideNotification(notification);
+        });
+      }
+
+      // Hide notification function
+      function hideNotification(notification) {
+        notification.removeClass("show");
+        setTimeout(() => {
+          notification.remove();
+        }, 300);
+      }
+
+      // Test login state
+      setTimeout(() => {
+        console.log("=== INDEX PAGE AUTH TEST ===");
+        console.log("userToken:", localStorage.getItem("userToken"));
+        console.log("userEmail:", localStorage.getItem("userEmail"));
+        console.log("Auth manager:", window.authManager);
+        if (window.authManager) {
+          console.log("Auth manager available on index page");
+          // Manually trigger login state check
+          window.authManager.checkLoginStatus();
+        }
+      }, 2000);
+
+      // Handle contact form submission
+      $("#contactForm").submit(function (e) {
+        e.preventDefault();
+
+        // Clear any existing notifications
+        $("#notificationContainer").empty();
+
+        const formData = {
+          name: $(this).find('input[type="text"]').val(),
+          phone: $(this).find('input[type="tel"]').val(),
+          email: $(this).find('input[type="email"]').val(),
+          message: $(this).find("textarea").val(),
+          subject: "Contact Form Submission",
+        };
+
+        console.log("Submitting contact form with data:", formData);
+
+        $.ajax({
+          url: "/api/contact",
+          method: "POST",
+          data: formData,
+          success: function (response) {
+            console.log("Contact form response:", response);
+            if (response.success) {
+              showNotification(
+                "Thank you for your message! We will get back to you soon.",
+                "success"
+              );
+              $("#contactForm")[0].reset();
+            } else {
+              showNotification(
+                "Error sending message: " + response.message,
+                "error"
+              );
+            }
+          },
+          error: function (xhr, status, error) {
+            console.error("Error sending message:", error);
+            console.error("XHR status:", xhr.status);
+            console.error("XHR response:", xhr.responseText);
+            showNotification(
+              "Error sending message. Please try again.",
+              "error"
+            );
+          },
+        });
+      });
+    </script>
+  </body>
+</html>

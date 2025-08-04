@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Watch 1894 - SKMEI Watch</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* Navbar positioning and z-index fixes */
+      header {
+        position: relative;
+        z-index: 1030;
+      }
+
+      .navbar {
+        position: relative;
+        z-index: 1030;
+        background-color: white !important;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .navbar-nav .nav-link {
+        position: relative;
+        z-index: 1031;
+      }
+
+      .dropdown-menu {
+        z-index: 1032;
+      }
+
+      /* Product detail styling */
+      .product-detail-img {
+        max-height: 400px;
+        object-fit: cover;
+      }
+
+      .product-thumbnails img {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: border-color 0.3s ease;
+      }
+
+      .product-thumbnails img.active {
+        border-color: #0d6efd;
+      }
+
+      /* Sidebar product styling */
+      .sidebar-product {
+        display: flex;
+        align-items: center;
+        padding: 10px;
+        margin-bottom: 10px;
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .sidebar-product:hover {
+        border-color: #0d6efd;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .sidebar-product.active {
+        border-color: #0d6efd;
+        background-color: #f8f9fa;
+      }
+
+      .sidebar-product img {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 4px;
+        margin-right: 10px;
+      }
+
+      .sidebar-product-info {
+        flex: 1;
+      }
+
+      .sidebar-product-info h6 {
+        margin: 0;
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+
+      .sidebar-product-info p {
+        margin: 0;
+        font-size: 0.8rem;
+        color: #6c757d;
+      }
+
+      /* Sidebar Related Products Styling */
+      .sidebar-related-product {
+        display: flex;
+        align-items: center;
+        padding: 12px;
+        margin-bottom: 12px;
+        border: 1px solid #e9ecef;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        background: white;
+      }
+
+      .sidebar-related-product:hover {
+        border-color: #28a745;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        transform: translateX(5px);
+      }
+
+      .sidebar-related-product img {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 6px;
+        margin-right: 12px;
+        flex-shrink: 0;
+      }
+
+      .sidebar-related-product-info {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .sidebar-related-product-info h6 {
+        margin: 0 0 4px 0;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #333;
+        line-height: 1.2;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .sidebar-related-product-info p {
+        margin: 0;
+        font-size: 0.8rem;
+        color: #6c757d;
+      }
+
+      .sidebar-related-product-info .price {
+        font-weight: 600;
+        color: #28a745;
+        font-size: 0.85rem;
+      }
+
+      /* No Related Products Message Styling */
+      .no-products-message {
+        padding: 3rem 1rem;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        margin: 2rem 0;
+      }
+
+      .no-products-message i {
+        opacity: 0.6;
+        margin-bottom: 1rem;
+      }
+
+      .no-products-message h5 {
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+
+      .no-products-message p {
+        font-size: 0.95rem;
+        margin-bottom: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container-fluid">
+        <div class="top-header py-2 bg-light">
+          <div class="container">
+            <div class="row align-items-center">
+              <div class="col-md-6">
+                <div class="social-links">
+                  <a href="#" class="me-3"><i class="fab fa-facebook"></i></a>
+                  <a href="#" class="me-3"><i class="fab fa-twitter"></i></a>
+                </div>
+              </div>
+              <div class="col-md-6 text-end">
+                <div class="contact-info">
+                  <a href="mailto:alex@skmei.com" class="me-3"
+                    ><i class="fas fa-envelope me-1"></i>alex@skmei.com</a
+                  >
+                  <a href="tel:+8618122324760"
+                    ><i class="fas fa-phone me-1"></i>+86 18122324760</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white">
+          <div class="container">
+            <a class="navbar-brand" href="/">
+              <h2>SKMEI</h2>
+            </a>
+            <button
+              class="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navbarNav"
+            >
+              <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+              <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                  <a class="nav-link" href="/">Home</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="/about">About Us</a>
+                </li>
+                <li class="nav-item dropdown">
+                  <a
+                    class="nav-link dropdown-toggle active"
+                    href="#"
+                    id="productsDropdown"
+                    role="button"
+                    data-bs-toggle="dropdown"
+                  >
+                    Products
+                  </a>
+                  <ul
+                    class="dropdown-menu"
+                    id="categoryDropdown"
+                    aria-labelledby="productsDropdown"
+                  >
+                    <!-- Categories will be loaded dynamically -->
+                  </ul>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="/solution">Solution</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="/global-footprint"
+                    >Global Footprint</a
+                  >
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="/contact">Contact Us</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="/verify">Verify</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="bg-light py-2">
+      <div class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/products">Products</a></li>
+            <li class="breadcrumb-item">
+              <a href="#" id="categoryBreadcrumb">Category</a>
+            </li>
+            <li
+              class="breadcrumb-item active"
+              aria-current="page"
+              id="productBreadcrumb"
+            >
+              Product Name
+            </li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Product Detail Section -->
+    <section class="product-detail py-5">
+      <div class="container">
+        <div class="row">
+          <!-- Left Sidebar - Related Products -->
+          <div class="col-lg-3 mb-4">
+            <div class="card">
+              <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Related Products</h5>
+              </div>
+              <div class="card-body">
+                <div id="relatedProductsContainer">
+                  <!-- Related products will be loaded dynamically -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Side - Product Details -->
+          <div class="col-lg-9">
+            <div class="row">
+              <!-- Product Images -->
+              <div class="col-lg-6 mb-4">
+                <div class="product-images">
+                  <div class="main-image mb-3">
+                    <img
+                      id="productMainImage"
+                      src="https://via.placeholder.com/600x600"
+                      class="img-fluid product-detail-img"
+                      alt="Product Image"
+                    />
+                  </div>
+                  <div id="productThumbnails" class="product-thumbnails d-flex">
+                    <!-- Thumbnails will be loaded dynamically -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- Product Info -->
+              <div class="col-lg-6">
+                <h1 id="productName" class="mb-3">Product Name</h1>
+                <div class="mb-3">
+                  <span id="productCategory" class="badge bg-primary"
+                    >Category</span
+                  >
+                  <span id="productModel" class="badge bg-secondary"
+                    >Model:
+                  </span>
+                </div>
+                <div id="productDescription" class="product-description mb-4">
+                  <!-- Product description will be loaded dynamically -->
+                </div>
+
+                <div class="mb-4">
+                  <h3
+                    id="productPrice"
+                    class="text-success fw-bold"
+                    data-price="0.00"
+                    data-currency="usd"
+                  >
+                    $0.00
+                  </h3>
+                </div>
+
+                <h4>Features</h4>
+                <ul id="productFeatures" class="mb-4">
+                  <!-- Features will be loaded dynamically -->
+                </ul>
+
+                <h4>Specifications</h4>
+                <table
+                  id="productSpecifications"
+                  class="table table-striped mb-4"
+                >
+                  <tbody>
+                    <!-- Specifications will be loaded dynamically -->
+                  </tbody>
+                </table>
+
+                <div class="d-flex align-items-center mb-4">
+                  <a href="/contact" class="btn btn-primary me-3">
+                    <i class="fas fa-envelope me-1"></i> Inquire About This
+                    Product
+                  </a>
+                  <a
+                    id="backToCategory"
+                    href="#"
+                    class="btn btn-outline-secondary"
+                  >
+                    <i class="fas fa-arrow-left me-1"></i> Back to Category
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4 mb-4">
+            <h4>About SKMEI</h4>
+            <p>
+              SKMEI is a leading watch manufacturer with over 15 years of
+              experience, providing high-quality watches to customers worldwide.
+            </p>
+            <div class="social-links mt-3">
+              <a href="#" class="text-white me-3"
+                ><i class="fab fa-facebook fa-lg"></i
+              ></a>
+              <a href="#" class="text-white me-3"
+                ><i class="fab fa-twitter fa-lg"></i
+              ></a>
+              <a href="#" class="text-white me-3"
+                ><i class="fab fa-instagram fa-lg"></i
+              ></a>
+              <a href="#" class="text-white me-3"
+                ><i class="fab fa-linkedin fa-lg"></i
+              ></a>
+            </div>
+          </div>
+          <div class="col-md-4 mb-4">
+            <h4>Quick Links</h4>
+            <ul class="list-unstyled">
+              <li><a href="/" class="text-white">Home</a></li>
+              <li><a href="/about" class="text-white">About Us</a></li>
+              <li><a href="/products" class="text-white">Products</a></li>
+              <li><a href="/solution" class="text-white">Solution</a></li>
+              <li>
+                <a href="/global-footprint" class="text-white"
+                  >Global Footprint</a
+                >
+              </li>
+              <li><a href="/contact" class="text-white">Contact Us</a></li>
+              <li><a href="/verify" class="text-white">Verify</a></li>
+            </ul>
+          </div>
+          <div class="col-md-4">
+            <h4>Contact Information</h4>
+            <address>
+              <p>
+                <i class="fas fa-map-marker-alt me-2"></i> Block C6 Wanyang
+                Zhongchuang Industrial Park, 41 Dawang Road, Zhaoqing High-tech
+                Zone, Sihui City, Guangdong Province China
+              </p>
+              <p><i class="fas fa-phone me-2"></i> +86 0758 3988 367</p>
+              <p><i class="fas fa-fax me-2"></i> +86 0758 398 1383</p>
+              <p><i class="fas fa-envelope me-2"></i> alex@skmei.com</p>
+            </address>
+          </div>
+        </div>
+        <hr />
+        <div class="row">
+          <div class="col-md-6">
+            <p>&copy; 2025 SKMEI Watch Clone. All Rights Reserved.</p>
+          </div>
+          <div class="col-md-6 text-end">
+            <p>Designed by Manus</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Custom JS -->
+    <script src="/js/main.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/currency-converter.js"></script>
+
+    <script>
+      console.log("Product detail page script loaded");
+
+      // Load product data on page load
+      $(document).ready(function () {
+        console.log("Document ready - loading product data");
+        loadProductData();
+        loadCategories();
+      });
+
+      // Fallback: If document ready doesn't work, try after a short delay
+      setTimeout(function () {
+        if (
+          !$("#productName").text() ||
+          $("#productName").text() === "Product Name"
+        ) {
+          console.log("Fallback: Loading product data after delay");
+          loadProductData();
+          loadCategories();
+        }
+      }, 1000);
+
+      // Additional fallback for navigation issues
+      window.addEventListener("load", function () {
+        console.log("Window loaded - checking if data loaded");
+        if (
+          !$("#productName").text() ||
+          $("#productName").text() === "Product Name"
+        ) {
+          console.log("Window load fallback: Loading product data");
+          loadProductData();
+          loadCategories();
+        }
+      });
+
+      // Load categories for navigation
+      function loadCategories() {
+        $.ajax({
+          url: "/api/categories",
+          method: "GET",
+          success: function (response) {
+            if (response.success) {
+              const dropdown = $("#categoryDropdown");
+              dropdown.empty();
+
+              response.data.forEach((category) => {
+                const item = `
+                                <li><a class="dropdown-item" href="/products" data-category="${category.id}">${category.name}</a></li>
+                            `;
+                dropdown.append(item);
+              });
+            }
+          },
+          error: function (xhr, status, error) {
+            console.error("Error loading categories:", error);
+          },
+        });
+      }
+
+      // Load product data from API
+      function loadProductData() {
+        // Get product ID and category ID from URL
+        const pathParts = window.location.pathname.split("/");
+        const productId = pathParts[pathParts.length - 1];
+        const categoryId = pathParts[pathParts.length - 2];
+
+        console.log("Loading product data for:", {
+          productId,
+          categoryId,
+          pathParts,
+        });
+        console.log("Current URL:", window.location.href);
+        console.log("Current pathname:", window.location.pathname);
+
+        $.ajax({
+          url: `/api/products/${productId}`,
+          method: "GET",
+          success: function (response) {
+            console.log("Product API response:", response);
+            if (response.success) {
+              displayProductData(response.data);
+              loadOtherProducts(categoryId, productId);
+            } else {
+              console.error("Error loading product:", response.message);
+              alert("Product not found");
+              window.location.href = "/products";
+            }
+          },
+          error: function (xhr, status, error) {
+            console.error("Error loading product:", error);
+            console.error("XHR status:", xhr.status);
+            console.error("XHR response:", xhr.responseText);
+            alert("Error loading product");
+            window.location.href = "/products";
+          },
+        });
+      }
+
+      // Display product data
+      function displayProductData(product) {
+        console.log("Displaying product data:", product);
+
+        // Update page title
+        document.title = `${product.name} - SKMEI Watch`;
+
+        // Update breadcrumb
+        $("#productBreadcrumb").text(product.name);
+        $("#categoryBreadcrumb").text(product.category?.name || "Category");
+        $("#categoryBreadcrumb").attr(
+          "href",
+          `/products/categories/${product.category_id}`
+        );
+
+        // Update product images
+        if (product.images && product.images.length > 0) {
+          const mainImage =
+            product.images.find((img) => img.is_primary) || product.images[0];
+          $("#productMainImage").attr("src", mainImage.image_url);
+          $("#productMainImage").attr("alt", product.name);
+
+          // Update thumbnail images
+          const thumbnailContainer = $("#productThumbnails");
+          thumbnailContainer.empty();
+
+          product.images.forEach((image, index) => {
+            const activeClass = index === 0 ? "active" : "";
+            const thumbnail = `
+                        <img src="${image.image_url}" class="me-2 ${activeClass}" alt="${product.name}" data-image="${image.image_url}">
+                    `;
+            thumbnailContainer.append(thumbnail);
+          });
+        }
+
+        // Update product details
+        $("#productName").text(product.name);
+        $("#productCategory").text(product.category?.name || "Category");
+        $("#productModel").text(`Model: ${product.model_number || ""}`);
+        $("#productDescription").html(product.description || "");
+
+        // Update product price
+        $("#productPrice").text(`$${product.price || "0.00"}`);
+        $("#productPrice").attr("data-price", product.price || "0.00");
+        $("#productPrice").attr("data-currency", "usd");
+
+        // Update features
+        if (product.features) {
+          const featuresContainer = $("#productFeatures");
+          featuresContainer.empty();
+
+          const features = Array.isArray(product.features)
+            ? product.features
+            : product.features.split("\n");
+          features.forEach((feature) => {
+            const featureItem = `<li>${feature.trim()}</li>`;
+            featuresContainer.append(featureItem);
+          });
+        }
+
+        // Update specifications
+        if (product.specifications) {
+          const specsContainer = $("#productSpecifications tbody");
+          specsContainer.empty();
+
+          let specs = product.specifications;
+          if (typeof specs === "string") {
+            try {
+              specs = JSON.parse(specs);
+            } catch (e) {
+              specs = {};
+            }
+          }
+
+          Object.entries(specs).forEach(([key, value]) => {
+            const specItem = `
+                        <tr>
+                            <th>${key}</th>
+                            <td>${value}</td>
+                        </tr>
+                    `;
+            specsContainer.append(specItem);
+          });
+        }
+
+        // Update back button
+        $("#backToCategory").attr("href", `/products`);
+
+        // Load related products from same category
+        loadRelatedProducts(product.category_id, product.id);
+
+        // Convert prices after displaying product data
+        if (window.globalCurrencyConverter) {
+          window.globalCurrencyConverter.convertAllPrices();
+        }
+      }
+
+      // Load categories for navigation
+      function loadCategories() {
+        $.ajax({
+          url: "/api/categories",
+          method: "GET",
+          success: function (response) {
+            if (response.success) {
+              const dropdown = $(".dropdown-menu");
+              dropdown.empty();
+
+              // Use hardcoded category mapping to match product-listing.html exactly
+              const categoryMapping = {
+                "Digital Watch": 1,
+                "Quartz Watch": 2,
+                "Lady Watch": 3,
+                "Mechanical Watch": 4,
+                "Smart Watch": 5,
+                "Kids Watch": 6,
+                "LED Watch": 7,
+                "Azan Watch": 8,
+              };
+
+              response.data.forEach((category) => {
+                const categoryId =
+                  categoryMapping[category.name] || category.id;
+                const item = `
+                                <li><a class="dropdown-item" href="/products" data-category="${categoryId}">${category.name}</a></li>
+                            `;
+                dropdown.append(item);
+              });
+            }
+          },
+          error: function (xhr, status, error) {
+            console.error("Error loading categories:", error);
+          },
+        });
+      }
+
+      // Thumbnail click handler
+      $(document).on("click", ".product-thumbnail", function () {
+        const newImage = $(this).data("image");
+        $("#productMainImage").attr("src", newImage);
+      });
+
+      // Handle Product dropdown category clicks
+      $(document).on("click", "#categoryDropdown .dropdown-item", function (e) {
+        e.preventDefault();
+        const categoryId = $(this).data("category");
+        const url = `/products/categories/${categoryId}`;
+        console.log("Navigating to products with category filter:", url);
+        window.location.href = url;
+      });
+
+      // Load related products from same category
+      function loadRelatedProducts(categoryId, currentProductId) {
+        $.ajax({
+          url: "/api/products",
+          method: "GET",
+          data: {
+            category: categoryId,
+            limit: 10,
+          },
+          success: function (response) {
+            if (response.success) {
+              // Filter products to only show those from the same category, excluding current product
+              const relatedProducts = response.data.products.filter(
+                (product) =>
+                  product.category_id == categoryId &&
+                  product.id != currentProductId
+              );
+              displayRelatedProducts(relatedProducts, currentProductId);
+            } else {
+              console.error(
+                "Error loading related products:",
+                response.message
+              );
+            }
+          },
+          error: function (xhr, status, error) {
+            console.error("Error loading related products:", error);
+          },
+        });
+      }
+
+      // Display related products
+      function displayRelatedProducts(products, currentProductId) {
+        const container = $("#relatedProductsContainer");
+        container.empty();
+
+        // Take first 4 related products (already filtered to exclude current product)
+        const displayProducts = products.slice(0, 4);
+
+        if (displayProducts.length === 0) {
+          container.html(`
+            <div class="text-center">
+              <p class="text-muted mb-0">No related products found.</p>
+            </div>
+          `);
+          return;
+        }
+
+        displayProducts.forEach((product) => {
+          const primaryImage =
+            product.images && product.images.length > 0
+              ? product.images.find((img) => img.is_primary) ||
+                product.images[0]
+              : null;
+          const imageUrl = primaryImage
+            ? primaryImage.image_url
+            : "https://via.placeholder.com/60x60";
+
+          const productItem = `
+            <div class="sidebar-related-product" data-product-id="${
+              product.id
+            }" data-category-id="${product.category_id}">
+              <img src="${imageUrl}" alt="${product.name}">
+              <div class="sidebar-related-product-info">
+                <h6>${product.name}</h6>
+                <p class="price" data-price="${
+                  product.price || "0.00"
+                }" data-currency="usd">$${product.price || "0.00"}</p>
+              </div>
+            </div>
+          `;
+          container.append(productItem);
+        });
+
+        // Convert prices after displaying related products
+        if (window.globalCurrencyConverter) {
+          window.globalCurrencyConverter.convertAllPrices();
+        }
+      }
+
+      // Related product click handler
+      $(document).on("click", ".related-product-btn", function (e) {
+        e.preventDefault();
+        const productId = $(this).data("product-id");
+        const categoryId = $(this).data("category-id");
+        const url = `/products/categories/${categoryId}/${productId}`;
+        console.log("Navigating to related product:", url);
+        window.location.href = url;
+      });
+
+      // Sidebar related product click handler
+      $(document).on("click", ".sidebar-related-product", function () {
+        const productId = $(this).data("product-id");
+        const categoryId = $(this).data("category-id");
+        const url = `/products/categories/${categoryId}/${productId}`;
+        console.log("Navigating to sidebar related product:", url);
+        window.location.href = url;
+      });
+
+      // Breadcrumb category click handler
+      $(document).on("click", "#categoryBreadcrumb", function (e) {
+        e.preventDefault();
+        const href = $(this).attr("href");
+        if (href && href !== "#") {
+          console.log("Navigating to category:", href);
+          window.location.href = href;
+        }
+      });
+    </script>
+  </body>
+</html>

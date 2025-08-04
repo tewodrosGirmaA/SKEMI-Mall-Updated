@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Categories - SKMEI Watch</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Sidebar -->
+        <nav
+          id="sidebar"
+          class="col-md-3 col-lg-2 d-md-block bg-dark admin-sidebar collapse"
+        >
+          <div class="position-sticky pt-3">
+            <div class="text-center mb-4">
+              <h4 class="text-white">SKMEI Admin</h4>
+            </div>
+            <ul class="nav flex-column">
+              <li class="nav-item">
+                <a class="nav-link" href="/admin">
+                  <i class="fas fa-tachometer-alt me-2"></i>
+                  Dashboard
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/admin/products">
+                  <i class="fas fa-watch me-2"></i>
+                  Products
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link active" href="/admin/categories">
+                  <i class="fas fa-tags me-2"></i>
+                  Categories
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/admin/messages">
+                  <i class="fas fa-envelope me-2"></i>
+                  Messages
+                  <span
+                    id="sidebarUnreadCount"
+                    class="badge bg-warning ms-2"
+                    style="display: none"
+                  >
+                    +<span id="sidebarUnreadCountNumber">0</span>
+                  </span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/admin/users">
+                  <i class="fas fa-users me-2"></i>
+                  Users
+                </a>
+              </li>
+              <li class="nav-item mt-5">
+                <a class="nav-link" href="/admin/logout">
+                  <i class="fas fa-sign-out-alt me-2"></i>
+                  Logout
+                </a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+          <div
+            class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom"
+          >
+            <h1 class="h2">Categories</h1>
+            <div class="btn-toolbar mb-2 mb-md-0">
+              <button
+                type="button"
+                class="btn btn-primary"
+                data-bs-toggle="modal"
+                data-bs-target="#addCategoryModal"
+              >
+                <i class="fas fa-plus me-1"></i>
+                Add Category
+              </button>
+            </div>
+          </div>
+
+          <!-- Categories Table -->
+          <div class="table-responsive">
+            <table class="table table-striped table-hover">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Slug</th>
+                  <th>Description</th>
+                  <th>Products Count</th>
+                  <th>Status</th>
+                  <th>Created Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="categoriesTableBody">
+                <!-- Categories will be loaded here dynamically -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Add Category Modal -->
+          <div
+            class="modal fade"
+            id="addCategoryModal"
+            tabindex="-1"
+            aria-labelledby="addCategoryModalLabel"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title" id="addCategoryModalLabel">
+                    Add New Category
+                  </h5>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                  ></button>
+                </div>
+                <form id="addCategoryForm">
+                  <div class="modal-body">
+                    <div class="mb-3">
+                      <label for="categoryName" class="form-label"
+                        >Category Name</label
+                      >
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="categoryName"
+                        name="name"
+                        required
+                      />
+                    </div>
+                    <div class="mb-3">
+                      <label for="categoryDescription" class="form-label"
+                        >Description</label
+                      >
+                      <textarea
+                        class="form-control"
+                        id="categoryDescription"
+                        name="description"
+                        rows="3"
+                      ></textarea>
+                    </div>
+                    <div class="mb-3">
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          id="categoryActive"
+                          name="is_active"
+                          checked
+                        />
+                        <label class="form-check-label" for="categoryActive">
+                          Active
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="modal-footer">
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      data-bs-dismiss="modal"
+                    >
+                      Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                      Add Category
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- Edit Category Modal -->
+          <div
+            class="modal fade"
+            id="editCategoryModal"
+            tabindex="-1"
+            aria-labelledby="editCategoryModalLabel"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title" id="editCategoryModalLabel">
+                    Edit Category
+                  </h5>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                  ></button>
+                </div>
+                <form id="editCategoryForm">
+                  <div class="modal-body">
+                    <input type="hidden" id="editCategoryId" name="id" />
+                    <div class="mb-3">
+                      <label for="editCategoryName" class="form-label"
+                        >Category Name</label
+                      >
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="editCategoryName"
+                        name="name"
+                        required
+                      />
+                    </div>
+                    <div class="mb-3">
+                      <label for="editCategoryDescription" class="form-label"
+                        >Description</label
+                      >
+                      <textarea
+                        class="form-control"
+                        id="editCategoryDescription"
+                        name="description"
+                        rows="3"
+                      ></textarea>
+                    </div>
+                    <div class="mb-3">
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          id="editCategoryActive"
+                          name="is_active"
+                        />
+                        <label
+                          class="form-check-label"
+                          for="editCategoryActive"
+                        >
+                          Active
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="modal-footer">
+                    <button
+                      type="button"
+                      class="btn btn-secondary"
+                      data-bs-dismiss="modal"
+                    >
+                      Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                      Update Category
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div
+      class="modal fade"
+      id="deleteConfirmModal"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Confirm Delete</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>
+              Are you sure you want to delete this category? This action cannot
+              be undone.
+            </p>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Cancel
+            </button>
+            <button type="button" class="btn btn-danger" id="confirmDeleteBtn">
+              Delete
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Container for Notifications -->
+    <div
+      id="toastContainer"
+      class="toast-container position-fixed top-0 end-0 p-3"
+      style="z-index: 1055"
+    >
+      <!-- Toasts will be dynamically added here -->
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+      let currentCategoryId = null;
+
+      // Get admin token
+      function getAuthToken() {
+        return localStorage.getItem("token") || sessionStorage.getItem("token");
+      }
+
+      // Check if admin is authenticated
+      function checkAuth() {
+        const token = getAuthToken();
+        if (!token) {
+          showNotification("Please login to continue", "error");
+          setTimeout(() => {
+            window.location.href = "/admin/login";
+          }, 2000);
+          return false;
+        }
+        return true;
+      }
+
+      // Show notification
+      function showNotification(message, type = "success") {
+        const toastId = "toast-" + Date.now();
+        const toastContainer = $("#toastContainer");
+
+        const toast = `
+                <div class="toast align-items-center text-white bg-${
+                  type === "success" ? "success" : "danger"
+                } border-0" id="${toastId}" role="alert" aria-live="assertive" aria-atomic="true">
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            <strong>${
+                              type === "success" ? "Success" : "Error"
+                            }</strong>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+                        </div>
+                        <div class="toast-body">
+                            ${message}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+        toastContainer.append(toast);
+        const toastElement = $(`#${toastId}`);
+        const bsToast = new bootstrap.Toast(toastElement);
+        bsToast.show();
+
+        // Auto remove after 5 seconds
+        setTimeout(() => {
+          toastElement.remove();
+        }, 5000);
+      }
+
+      // Load categories on page load
+      $(document).ready(function () {
+        loadCategories();
+      });
+
+      // Load categories from API
+      function loadCategories() {
+        $.ajax({
+          url: "/api/categories",
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${getAuthToken()}`,
+          },
+          success: function (response) {
+            if (response.success) {
+              displayCategories(response.data);
+            } else {
+              console.error("Error loading categories:", response.message);
+              showNotification(
+                "Error loading categories: " + response.message,
+                "error"
+              );
+            }
+          },
+          error: function (xhr, status, error) {
+            console.error("Error loading categories:", error);
+            if (xhr.status === 401) {
+              showNotification("Please login to continue", "error");
+              setTimeout(() => {
+                window.location.href = "/admin/login";
+              }, 2000);
+            } else {
+              showNotification("Error loading categories", "error");
+            }
+          },
+        });
+      }
+
+      // Display categories in table
+      function displayCategories(categories) {
+        const tbody = $("#categoriesTableBody");
+        tbody.empty();
+
+        categories.forEach((category) => {
+          const statusClass = category.is_active
+            ? "text-success"
+            : "text-danger";
+          const statusText = category.is_active ? "Active" : "Inactive";
+
+          const row = `
+                    <tr>
+                        <td>${category.id}</td>
+                        <td>${category.name}</td>
+                        <td>${category.slug}</td>
+                        <td>${category.description || "N/A"}</td>
+                        <td>${category.products_count || 0}</td>
+                        <td><span class="${statusClass}">${statusText}</span></td>
+                        <td>${new Date(
+                          category.created_at
+                        ).toLocaleDateString()}</td>
+                        <td>
+                            <button class="btn btn-sm btn-primary edit-category" data-id="${
+                              category.id
+                            }">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-sm btn-danger delete-category" data-id="${
+                              category.id
+                            }">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+          tbody.append(row);
+        });
+      }
+
+      // Add new category
+      $("#addCategoryForm").submit(function (e) {
+        e.preventDefault();
+
+        if (!checkAuth()) return;
+
+        const formData = {
+          name: $("#categoryName").val(),
+          description: $("#categoryDescription").val(),
+          is_active: $("#categoryActive").is(":checked"),
+        };
+
+        $.ajax({
+          url: "/api/categories",
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${getAuthToken()}`,
+          },
+          data: formData,
+          success: function (response) {
+            if (response.success) {
+              $("#addCategoryModal").modal("hide");
+              $("#addCategoryForm")[0].reset();
+              loadCategories(); // Refresh the table
+              showNotification("Category added successfully", "success");
+            } else {
+              showNotification(
+                "Error adding category: " + response.message,
+                "error"
+              );
+            }
+          },
+          error: function (xhr, status, error) {
+            console.error("Error adding category:", error);
+            if (xhr.status === 401) {
+              showNotification("Please login to continue", "error");
+              setTimeout(() => {
+                window.location.href = "/admin/login";
+              }, 2000);
+            } else {
+              const errorMessage =
+                xhr.responseJSON?.message || "Error adding category";
+              showNotification(errorMessage, "error");
+            }
+          },
+        });
+      });
+
+      // Edit category
+      $(document).on("click", ".edit-category", function () {
+        if (!checkAuth()) return;
+
+        const categoryId = $(this).data("id");
+
+        $.ajax({
+          url: `/api/categories/${categoryId}`,
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${getAuthToken()}`,
+          },
+          success: function (response) {
+            if (response.success) {
+              const category = response.data;
+              $("#editCategoryId").val(category.id);
+              $("#editCategoryName").val(category.name);
+              $("#editCategoryDescription").val(category.description);
+              $("#editCategoryActive").prop("checked", category.is_active);
+              $("#editCategoryModal").modal("show");
+            } else {
+              showNotification(
+                "Error loading category: " + response.message,
+                "error"
+              );
+            }
+          },
+          error: function (xhr, status, error) {
+            console.error("Error loading category:", error);
+            if (xhr.status === 401) {
+              showNotification("Please login to continue", "error");
+              setTimeout(() => {
+                window.location.href = "/admin/login";
+              }, 2000);
+            } else {
+              showNotification("Error loading category", "error");
+            }
+          },
+        });
+      });
+
+      // Update category
+      $("#editCategoryForm").submit(function (e) {
+        e.preventDefault();
+
+        if (!checkAuth()) return;
+
+        const categoryId = $("#editCategoryId").val();
+        const formData = {
+          name: $("#editCategoryName").val(),
+          description: $("#editCategoryDescription").val(),
+          is_active: $("#editCategoryActive").is(":checked"),
+        };
+
+        $.ajax({
+          url: `/api/categories/${categoryId}`,
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${getAuthToken()}`,
+          },
+          data: formData,
+          success: function (response) {
+            if (response.success) {
+              $("#editCategoryModal").modal("hide");
+              loadCategories(); // Refresh the table
+              showNotification("Category updated successfully", "success");
+            } else {
+              showNotification(
+                "Error updating category: " + response.message,
+                "error"
+              );
+            }
+          },
+          error: function (xhr, status, error) {
+            console.error("Error updating category:", error);
+            if (xhr.status === 401) {
+              showNotification("Please login to continue", "error");
+              setTimeout(() => {
+                window.location.href = "/admin/login";
+              }, 2000);
+            } else {
+              const errorMessage =
+                xhr.responseJSON?.message || "Error updating category";
+              showNotification(errorMessage, "error");
+            }
+          },
+        });
+      });
+
+      // Delete category
+      $(document).on("click", ".delete-category", function () {
+        if (!checkAuth()) return;
+
+        currentCategoryId = $(this).data("id");
+        $("#deleteConfirmModal").modal("show");
+      });
+
+      // Confirm delete category
+      $("#confirmDeleteBtn").click(function () {
+        deleteCategory();
+      });
+
+      function deleteCategory() {
+        $.ajax({
+          url: `/api/categories/${currentCategoryId}`,
+          method: "DELETE",
+          headers: {
+            Authorization: `Bearer ${getAuthToken()}`,
+          },
+          success: function (response) {
+            if (response.success) {
+              $("#deleteConfirmModal").modal("hide");
+              loadCategories(); // Refresh the table
+              showNotification("Category deleted successfully", "success");
+            } else {
+              showNotification(
+                "Error deleting category: " + response.message,
+                "error"
+              );
+            }
+          },
+          error: function (xhr, status, error) {
+            console.error("Error deleting category:", error);
+            if (xhr.status === 401) {
+              showNotification("Please login to continue", "error");
+              setTimeout(() => {
+                window.location.href = "/admin/login";
+              }, 2000);
+            } else {
+              const errorMessage =
+                xhr.responseJSON?.message || "Error deleting category";
+              showNotification(errorMessage, "error");
+            }
+          },
+        });
+      }
+
+      // Load unread count
+      function loadUnreadCount() {
+        $.ajax({
+          url: "/api/contact",
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${getAuthToken()}`,
+          },
+          data: {
+            status: "unread",
+            limit: 1000, // Get all unread messages to count
+          },
+          success: function (response) {
+            if (response.success) {
+              const unreadCount = response.data.messages.length;
+              updateUnreadCountDisplay(unreadCount);
+            }
+          },
+          error: function (xhr, status, error) {
+            console.error("Error loading unread count:", error);
+            if (xhr.status === 401) {
+              showNotification("Please login to continue", "error");
+              setTimeout(() => {
+                window.location.href = "/admin/login";
+              }, 2000);
+            }
+          },
+        });
+      }
+
+      // Update unread count display
+      function updateUnreadCountDisplay(count) {
+        const sidebarBadge = $("#sidebarUnreadCount");
+        const sidebarCount = $("#sidebarUnreadCountNumber");
+
+        if (count > 0) {
+          sidebarCount.text(count);
+          sidebarBadge.show();
+        } else {
+          sidebarBadge.hide();
+        }
+      }
+
+      // Load unread count on page load
+      $(document).ready(function () {
+        loadUnreadCount();
+      });
+    </script>
+  </body>
+</html>

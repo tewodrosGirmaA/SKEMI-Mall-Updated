@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Login - SKMEI Watch</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <style>
+      .login-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+      .login-card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        max-width: 400px;
+        width: 100%;
+      }
+      .login-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 2rem;
+        text-align: center;
+      }
+      .login-body {
+        padding: 2rem;
+      }
+      .form-control:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+      }
+      .btn-login {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        padding: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .btn-login:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+      .social-login {
+        border-top: 1px solid #eee;
+        padding-top: 1.5rem;
+        margin-top: 1.5rem;
+      }
+      .btn-social {
+        width: 100%;
+        margin-bottom: 10px;
+        padding: 12px;
+        border-radius: 8px;
+        font-weight: 500;
+      }
+      .btn-google {
+        background-color: #db4437;
+        border-color: #db4437;
+        color: white;
+      }
+      .btn-facebook {
+        background-color: #3b5998;
+        border-color: #3b5998;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-container">
+      <div class="login-card">
+        <div class="login-header">
+          <h2 class="mb-0">
+            <i class="fas fa-user-circle me-2"></i>
+            Welcome Back
+          </h2>
+          <p class="mb-0 mt-2 opacity-75">Sign in to your SKMEI account</p>
+        </div>
+        <div class="login-body">
+          <form id="userLoginForm">
+            <div class="mb-3">
+              <label for="email" class="form-label">
+                <i class="fas fa-envelope me-1"></i>
+                Email Address
+              </label>
+              <input
+                type="email"
+                class="form-control"
+                id="email"
+                name="email"
+                required
+              />
+            </div>
+            <div class="mb-3">
+              <label for="password" class="form-label">
+                <i class="fas fa-lock me-1"></i>
+                Password
+              </label>
+              <input
+                type="password"
+                class="form-control"
+                id="password"
+                name="password"
+                required
+              />
+            </div>
+            <div class="mb-3 form-check">
+              <input
+                type="checkbox"
+                class="form-check-input"
+                id="rememberMe"
+                name="rememberMe"
+              />
+              <label class="form-check-label" for="rememberMe">
+                Remember me
+              </label>
+            </div>
+            <button type="submit" class="btn btn-login btn-primary w-100 mb-3">
+              <i class="fas fa-sign-in-alt me-1"></i>
+              Sign In
+            </button>
+          </form>
+
+          <div class="text-center mb-3">
+            <a href="#" class="text-decoration-none">Forgot your password?</a>
+          </div>
+
+          <div class="social-login">
+            <p class="text-center text-muted mb-3">Or sign in with</p>
+            <button class="btn btn-google btn-social">
+              <i class="fab fa-google me-2"></i>
+              Continue with Google
+            </button>
+            <button class="btn btn-facebook btn-social">
+              <i class="fab fa-facebook-f me-2"></i>
+              Continue with Facebook
+            </button>
+          </div>
+
+          <div class="text-center mt-4">
+            <p class="mb-0">
+              Don't have an account?
+              <a href="/register" class="text-decoration-none fw-bold"
+                >Sign up here</a
+              >
+            </p>
+          </div>
+
+          <div class="text-center mt-3">
+            <a href="/" class="text-decoration-none">
+              <i class="fas fa-arrow-left me-1"></i>
+              Back to Home
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Auth Script -->
+    <script src="/js/auth.js"></script>
+    <script>
+      document
+        .getElementById("userLoginForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const formData = new FormData(this);
+          const loginData = {
+            email: formData.get("email"),
+            password: formData.get("password"),
+            rememberMe: formData.get("rememberMe") === "on",
+          };
+
+          // Show loading state
+          const submitBtn = this.querySelector('button[type="submit"]');
+          const originalText = submitBtn.innerHTML;
+          submitBtn.disabled = true;
+          submitBtn.innerHTML =
+            '<i class="fas fa-spinner fa-spin me-1"></i> Signing In...';
+
+          fetch("/api/auth/user-login", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(loginData),
+          })
+            .then((response) => response.json())
+            .then((data) => {
+              if (data.success) {
+                // Store token and user info
+                if (loginData.rememberMe) {
+                  localStorage.setItem("userToken", data.token);
+                } else {
+                  sessionStorage.setItem("userToken", data.token);
+                }
+
+                localStorage.setItem("userEmail", data.user.email);
+                localStorage.setItem("user", JSON.stringify(data.user));
+
+                // Trigger global login success event
+                $(document).trigger("loginSuccess", {
+                  token: data.token,
+                  email: data.user.email,
+                });
+
+                // Redirect to verify page to test login state
+                window.location.href = "/verify";
+              } else {
+                alert(data.message || "Login failed. Please try again.");
+              }
+            })
+            .catch((error) => {
+              console.error("Error:", error);
+              alert("Login failed. Please try again.");
+            })
+            .finally(() => {
+              // Reset button state
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = originalText;
+            });
+        });
+    </script>
+  </body>
+</html>
